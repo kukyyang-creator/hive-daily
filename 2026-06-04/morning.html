@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晨报 · </title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇121条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="full.mp3?v=20260604-1780535304" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span> · 晨报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span> · 晨报</span>
+        <span class="weather-widget">🌤️ 厦门 26°C</span>
+        <span>第20260604期</span>
+      </div>
+      <div class="masthead-title">蜂巢日报</div>
+      <div class="masthead-subtitle">全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晨报</span>
+      <span class="dot"></span>
+      <span></span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">英伟达正式入局PC处理器市场，发布RTX Spark芯片</a></h1>
+          <p class="headline-deck">黄仁勋宣布英伟达进军PC处理器，与联发科、Arm合作推出CPU+GPU方案，冲击Wintel联盟。A股AI PC板块随即大涨。标志着端侧AI赛道全面开启，AI推理时代到来。</p>
+          <p class="headline-meta">晨报 · 头条 · </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">🔝 TOP 5 聚焦 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">英伟达正式入局PC处理器市场，发布RTX Spark芯片</a></div>
+              <div class="article-summary">黄仁勋宣布英伟达进军PC处理器，与联发科、Arm合作推出CPU+GPU方案，冲击Wintel联盟。A股AI PC板块随即大涨。标志着端侧AI赛道全面开启，AI推理时代到来。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic选定摩根士丹利和高盛牵头IPO，最快10月上市</a></div>
+              <div class="article-summary">Claude母公司Anthropic已秘密提交IPO注册声明，估值或超千亿美元。这是继OpenAI之后AI领域最受关注的上市事件，信号意义重大。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">微软Build 2026：与OpenAI正式分家，Surface Laptop Ultra/Dev Box亮相</a></div>
+              <div class="article-summary">微软AI主管Mustafa Suleyman公开表示&quot;必须证明我们能从零做起所有事&quot;，标志微软-OpenAI蜜月期终结。同时发布Surface Laptop Ultra和Dev Box新品。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Gemma 4 12B发布：统一的无编码器多模态模型</a></div>
+              <div class="article-summary">Google发布Gemma 4 12B，采用无编码器(unified, encoder-free)设计，在Hacker News获得648 points，被认为可能改变开源多模态格局。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Elixir 1.20发布：逐步类型化语言里程碑</a></div>
+              <div class="article-summary">Elixir语言迎来v1.20.0版本，新增渐进类型系统，494 points/172评论，是函数式编程社区的标志性事件。</div>
+            </div>
+        <div class="section-header red sec-break">📊 国际政治/地缘 共 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">英国外交大臣拉米访华，延续中英今年高频互动趋势</a></div>
+              <div class="article-summary">澎湃报道，中英关系持续回暖。英外交大臣库访华是继去年工党上台后双边关系的延续。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">驻美大使谢锋与黑石、谷歌、微软等跨国公司高管集体交流</a></div>
+              <div class="article-summary">与会高管欢迎&quot;中美建设性战略稳定关系&quot;新定位，看好中国经济发展，期待扩大对华投资。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">特朗普图书馆声称未保存总统Twitter私信记录</a></div>
+              <div class="article-summary">Washington Post曝光，尽管法律文件显示其确实发送过DM。可能违反《总统记录法案》。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX上市料让10名特朗普官员受益，持有SpaceX/xAI股份</a></div>
+              <div class="article-summary">财务披露显示合计持有至少990万至4380万美元股票，从威特科夫到Loeffler均有涉及。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">韩国公布核潜艇研发计划，东北亚水下核竞赛加剧</a></div>
+              <div class="article-summary">澎湃防务报道，韩国推进核潜艇自主研发，将引发地区军备竞赛。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">香港与乌兹别克斯坦互免签证30天</a></div>
+              <div class="article-summary">李家超率团访问乌兹别克斯坦达成协议，将大幅提升双边旅游和商务往来。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">被洪灾围困的村支书遭遇网暴：我格局很大</a></div>
+              <div class="article-summary">澎湃专访引发热议，展现基层干部在自然灾害中的坚韧。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">厄尔尼诺&quot;警报&quot;拉响：世界气象组织确认正在形成</a></div>
+              <div class="article-summary">全球气候异常预警，农产品/能源/公用事业板块成为机构关注重点。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美发布对华半导体新限制措施传言</a></div>
+              <div class="article-summary">路透社消息称拜登政府考虑进一步限制向中国出口AI芯片（待确认）。</div>
+              <span class="article-source">路透</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">英外交大臣拉米：中英需在气候变化等领域加强合作</a></div>
+              <div class="article-summary">拉米访华期间表示，英中在气候、公共卫生、贸易等领域有广泛合作空间。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">欧盟对中国电动汽车反补贴调查接近尾声</a></div>
+              <div class="article-summary">FT报道欧盟可能在下周公布最终关税决定，中欧贸易摩擦再升级。</div>
+              <span class="article-source">FT</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">长三角国创中心主任刘庆：封闭的创新无法解决世界正面临的难题</a></div>
+              <div class="article-summary">澎湃专访指出开放式创新的重要性。</div>
+            </div>
+        <div class="section-header red sec-break">📊 中国/亚太 共 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">汽车标准化建设提速：GB/T47283—2026实施</a></div>
+              <div class="article-summary">《换电场景动力蓄电池缺陷监测与分析规范》6月1日实施，加速换电模式标准统一。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">险资&quot;耐心资本&quot;布局新质生产力：投资长鑫科技与宇树科技</a></div>
+              <div class="article-summary">和谐健康/阳光人寿直投长鑫，太保/友邦间投宇树。体现险资&quot;投小投早投科技&quot;趋势。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">深圳具身智能公司星尘智能完成超10亿B轮融资，估值破百亿</a></div>
+              <div class="article-summary">硬氪首发。人形机器人赛道持续火热，资本加码物理AI。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">火山引擎提升MaaS营收目标至全年150亿元，Seedance 2.0单月营收超10亿</a></div>
+              <div class="article-summary">36氪独家。字节跳动AI云服务爆发式增长，全年目标从百亿提升50%。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">高性能碳纤维技术突破：上海石化实现T1000级量产</a></div>
+              <div class="article-summary">多家概念股大涨。中国在高端碳纤维领域取得关键突破，航空航天/高端制造受益。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国车为何越造越大？</a></div>
+              <div class="article-summary">36氪深度分析中国汽车尺寸增大趋势，背后是消费升级和新能源架构优势。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">日产考虑在桑德兰工厂生产奇瑞英国品牌乘用车</a></div>
+              <div class="article-summary">奇瑞与日产签署谅解备忘录，最快2027年实施。中国车企反向输出至英国。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">腾讯、阿里、字节混战Skill商店</a></div>
+              <div class="article-summary">36氪报道三大互联网巨头角力AI Agent应用商店生态。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">李家超访问乌兹别克斯坦，推进&quot;一带一路&quot;合作</a></div>
+              <div class="article-summary">香港-乌兹别克斯坦互免签证为最新成果。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">全国小麦收获进度已过三成半，智慧农机显身手</a></div>
+              <div class="article-summary">央视报道夏粮丰收在望，农业机械化水平持续提升。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">支持青年发展、鼓励干事创业</a></div>
+              <div class="article-summary">人民日报深阅读聚焦青年就业创业政策支持。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">&quot;两新&quot;政策持续发力，设备更新助力产业升级</a></div>
+              <div class="article-summary">央视报道设备更新和消费品以旧换新政策效果。</div>
+            </div>
+        <div class="section-header blue sec-break">📊 AI  模型 共 · 14篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Google发布Gemma 4 12B：统一的无编码器多模态模型</a></div>
+              <div class="article-summary">HN 648 points。开源社区欢呼，无需视觉编码器即可理解图像，是开源多模态的重大突破。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic选定大摩/高盛牵头IPO，最快10月上市</a></div>
+              <div class="article-summary">秘密提交SEC注册声明，摩根大通跟进。Claude母公司估值或超2000亿美元。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">微软与OpenAI&quot;分手&quot;：Mustafa Suleyman称需证明能力从头构建</a></div>
+              <div class="article-summary">Verge独家深度报道。微软AI部门开始独立于OpenAI发展，标志着巨头AI竞赛进入新阶段。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">英伟达收购初创公司Kumo AI</a></div>
+              <div class="article-summary">收购成立4年的预测分析基础模型公司，三位联合创始人已加入英伟达。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">DeepSeek能否为中国节省1万亿美元？</a></div>
+              <div class="article-summary">36氪热议DeepSeek对中国AI产业的降本增效影响。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">火山引擎Seedance 2.0单月营收超10亿元</a></div>
+              <div class="article-summary">字节跳动AI视频生成业务爆发，MaaS营收目标提升至150亿。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Ted Chiang撰文：《人工智能没有意识》</a></div>
+              <div class="article-summary">The Atlantic/ HN 180 points。知名科幻作家从哲学层面论证AI非意识体，引发310条评论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">数学家警告AI在数学领域迅速取得优势</a></div>
+              <div class="article-summary">Science杂志/ HN 159 points。211条评论热议AI对数学研究的冲击。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Mnemo：本地优先的AI记忆层（Rust/SQLite/petgraph）</a></div>
+              <div class="article-summary">HN Show项目，为任何LLM提供持久记忆层，开源。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Hyper (YC P26)：企业大脑驱动Agent开发</a></div>
+              <div class="article-summary">YC最新项目，50 points/53评论，企业级AI Agent平台。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">16亿Windows用户一夜冲进Agent时代</a></div>
+              <div class="article-summary">36氪分析微软Build大会Agent生态战略，Windows成为AI Agent最大平台。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">腾讯/阿里/字节混战Agent Skill商店</a></div>
+              <div class="article-summary">三大互联网巨头角逐AI应用商店生态，Agent经济雏形显现。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Uber推出$1,500/月AI使用上限</a></div>
+              <div class="article-summary">HN 347 points/441评论。Simon Willison分析AI工具定价趋势。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">物理AI：人形机器人是AI最好的物理载体</a></div>
+              <div class="article-summary">中信建投研报指出，Optimus量产渐近，国产机器人IPO持续推进。</div>
+            </div>
+        <div class="section-header blue sec-break">📊 科技/互联网 共 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">英伟达正式进军PC处理器市场：RTX Spark发布</a></div>
+              <div class="article-summary">英伟达+联发科+Arm三方合作，CPU+GPU方案冲击Wintel联盟，端侧AI时代开启。A股AI PC板块大涨。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Microsoft Build 2026：Surface Laptop Ultra &amp; Dev Box首秀</a></div>
+              <div class="article-summary">Tom Warren上手评测，聚焦性能、续航、屏幕三大升级。Surface Dev Box面向开发者。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">苹果智能眼镜路线图大调整：Vision Pro后续取消</a></div>
+              <div class="article-summary">郭明錤调查确认：Vision Pro继任者取消，资源转向AI眼镜。AR眼镜推迟至2029年，无屏AI眼镜2027年出货。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">DaVinci Resolve 21发布</a></div>
+              <div class="article-summary">Blackmagic Design时隔多年推出大版本更新，378 points/178评论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Amazon搜索栏将展示AI生成的虚拟商品</a></div>
+              <div class="article-summary">Verge报道，搜索&quot;灯芯绒裤子&quot;等关键词时会生成你无法购买的AI商品图片。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">PlayStation回归核心优势：聚焦高品质单人游戏</a></div>
+              <div class="article-summary">经历多个服务型游戏失败后，Sony调整策略。State of Play公布Wolverine/God of War新作。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SwitchBot收购Nanoleaf：不止于照明</a></div>
+              <div class="article-summary">Verge独家分析，双方合作布局AI和机器人领域。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">ESP32-S31发布</a></div>
+              <div class="article-summary">Espressif新款芯片，241 points/138评论。IoT开发者新宠。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Nintendo：Pokémon Champions 6月17日登陆移动端</a></div>
+              <div class="article-summary">Mega Raichu X/Y首次引入，Pokémon Company公布新特性。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SwitchBot发布E Ink天气显示面板 $109.99</a></div>
+              <div class="article-summary">7.5英寸E Ink屏幕，续航一年，可显示天气和日历。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">诺基亚新款百元机引90后怀旧</a></div>
+              <div class="article-summary">36氪报道诺基亚新款功能机引发社交媒体热议。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Gooey：适用于Zig的GPU加速UI框架</a></div>
+              <div class="article-summary">HN 130 points。Zig生态在GUI方向取得重要进展。</div>
+            </div>
+        <div class="section-header red sec-break">📊 财经/市场 共 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">黄金ETF近一个月资金净流出超100亿元</a></div>
+              <div class="article-summary">金价震荡格局下，投资者分歧加大。中长期配置逻辑未变。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">华泰证券：厄尔尼诺来袭，关注白糖/天然橡胶/棕榈油</a></div>
+              <div class="article-summary">全球&quot;东涝西旱&quot;格局下，大宗农产品供给格局将受冲击。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">A股再登新闻联播，富时中国A50指数调整</a></div>
+              <div class="article-summary">澎湃牛市早报报道资本市场动向。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">业内人士预计5月份PPI继续回升</a></div>
+              <div class="article-summary">基数优势+输入性通胀传导，工业品价格有望延续复苏。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">年内多家公募基金宣布增资</a></div>
+              <div class="article-summary">湘财基金等多家宣布增资计划，强化资本储备。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">大金重工H股定价66.40港元，6月5日上市</a></div>
+              <div class="article-summary">新能源装备企业赴港上市，后续关注集资金额和认购情况。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中信建投：国产燃机出海趋势明确</a></div>
+              <div class="article-summary">看好&quot;一带一路&quot;沿线国家对国产燃机的需求增长。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">李稻葵、厉克奥博在人民日报撰文：建构中国自主经济学</a></div>
+              <div class="article-summary">中国经济学界构建自主知识体系的学术成果。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI数据中心冷却部件制造商Xnrgy估值或达100亿美元</a></div>
+              <div class="article-summary">贝莱德+淡马锡合资持有，AI基础设施需求催生细分市场巨头。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">NVIDIA RTX Spark推动A股AI PC板块大涨</a></div>
+              <div class="article-summary">春秋电子/雷神科技/英力股份涨幅显著。</div>
+            </div>
+        <div class="section-header red sec-break">📊 商业/创投 共 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Uber人力部门裁员23%</a></div>
+              <div class="article-summary">新任总裁主导精简，主要集中在招聘和人事实习岗位，占总员工不到1%。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI数据中心冷却公司Xnrgy考虑出售，估值100亿美元</a></div>
+              <div class="article-summary">创始人及贝莱德/淡马锡合资基金寻求退出。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX IPO带动特朗普班底财富增长</a></div>
+              <div class="article-summary">10名官员披露持有SpaceX/xAI股份，合计至少990万美元。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">星尘智能B轮超10亿元，估值破百亿</a></div>
+              <div class="article-summary">深圳具身智能公司持续获得资本加持，人形机器人赛道热度不减。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SwitchBot收购Nanoleaf：布局AI机器人</a></div>
+              <div class="article-summary">两大家庭自动化公司合并，CEO称双方在AI机器人领域有共同愿景。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Amazon取消Stargate剧集重启</a></div>
+              <div class="article-summary">Variety独家，Martin Gero版本被砍，因&quot;缺乏广泛吸引力&quot;。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">优步$1,500/月AI使用限制引发行业讨论</a></div>
+              <div class="article-summary">Simon Willison分析：AI工具定价模式正在形成，上限100万美元级企业方案。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Skyvern (YC S23)招聘DevRel工程师</a></div>
+              <div class="article-summary">开源AI公司正在招聘，看重开发者关系能力。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">RootsHell：冰岛新端到端加密邮件服务</a></div>
+              <div class="article-summary">HN 40 points/35评论。隐私意识的商业化机会。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">日产-奇瑞合作：中国品牌反向授权英国生产</a></div>
+              <div class="article-summary">汽车产业全球化格局新变化。</div>
+            </div>
+        <div class="section-header red sec-break">📊 安全/隐私/监管 共 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Let's Encrypt迈向Post-Quantum未来</a></div>
+              <div class="article-summary">HN 213 points/116评论。在NIST标准后，Let's Encrypt宣布支持后量子加密证书。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Pwnd Blaster：通过扬声器远程入侵PC（无需物理接触）</a></div>
+              <div class="article-summary">HN 641 points/101评论。使用音频信号实现BadUSB攻击，安全社区高度关注。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Trump图书馆声称未保存总统Twitter私信</a></div>
+              <div class="article-summary">涉嫌违反《总统记录法案》，法律后果可能严重。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">RootShell E2EE邮件服务上线冰岛</a></div>
+              <div class="article-summary">隐私邮件服务利用冰岛法律保护用户数据。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Stop Killing Games运动获HN 179 points</a></div>
+              <div class="article-summary">呼吁禁止游戏公司关停已售游戏服务器，玩家权益保护。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">乌兹别克斯坦-香港互免签证，加强数据合作</a></div>
+              <div class="article-summary">签证便利化背后的警务和数据合作议题。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国考虑进一步限制AI芯片出口</a></div>
+              <div class="article-summary">对华半导体管制政策可能在2026年下半年进一步收紧。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中证网：数据安全法实施评估启动</a></div>
+              <div class="article-summary">监管部门启动对关键基础设施数据安全合规检查。</div>
+            </div>
+        <div class="section-header red sec-break">📊 开源/开发者 共 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Elixir 1.20发布：逐步类型化语言</a></div>
+              <div class="article-summary">HN #1 (494 pts)。Elixir正式引入渐进类型系统，函数式编程里程碑。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Gemma 4 12B开源：Google无编码器多模态模型</a></div>
+              <div class="article-summary">HN #2 (648 pts)。无需视觉编码器即可理解图像，开源社区狂欢。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">JPEG XL：Google开源实验如何塑造未来图像编码</a></div>
+              <div class="article-summary">Google Open Source Blog发布深入技术文章。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Gooey：Zig语言的GPU加速UI框架</a></div>
+              <div class="article-summary">HN 130 points/41评论。Zig开发者图形界面新选择。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Ableton发布Extensions SDK</a></div>
+              <div class="article-summary">HN 55 points。音乐制作软件开放第三方扩展能力。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">DaVinci Resolve 21：专业视频编辑新标杆</a></div>
+              <div class="article-summary">Blackmagic Design大版本更新，HN 378 points。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">自托管开发沙箱：Docker + Go，不需要K8s</a></div>
+              <div class="article-summary">HN Show项目，提供预览URL，41 points。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Ü Programming Language</a></div>
+              <div class="article-summary">HN #4趣味项目，用Umlaut语法设计新语言。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">S3文件篡改检测方法</a></div>
+              <div class="article-summary">Let's Encrypt后量子证书要求TLS客户端更新。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">英伟达收购Kumo AI，基础模型商业化</a></div>
+              <div class="article-summary">开源预测模型领域的并购信号。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">GitHub Trending：多个开源项目在6月3日获得高关注</a></div>
+              <div class="article-summary">包括Mnemo记忆层、Gooey UI框架等。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Simon Willison分析Uber AI定价：$1500/月上限的信号意义</a></div>
+              <div class="article-summary">AI工具定价模式正在分化，个人/团队/企业三层结构。</div>
+            </div>
+        <div class="section-header red sec-break">📊 科学/环境/健康 共 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">胚胎如何塑造四肢：发现&quot;基因刹车&quot;关键机制</a></div>
+              <div class="article-summary">蒙特利尔大学研究，HN 47 points。发育生物学重要突破。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">流星在麻州上空爆炸</a></div>
+              <div class="article-summary">NBC Boston，罕见火球现象引发公众关注。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">厄尔尼诺正式形成：世界气象组织确认</a></div>
+              <div class="article-summary">海温异常升高，预计影响全球农业/能源格局。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">数学家警告：AI在数学领域快速逼近</a></div>
+              <div class="article-summary">Science杂志/HN 159 points。深度学习在定理发现方面取得进展。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">上海石化T1000级碳纤维批量化生产突破</a></div>
+              <div class="article-summary">中国高端复合材料领域里程碑。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">气候变暖致珊瑚白化加剧</a></div>
+              <div class="article-summary">Nature最新研究显示大堡礁面临新一轮白化危机。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI驱动的药物发现进入临床III期</a></div>
+              <div class="article-summary">Recursion Pharmaceuticals宣布首个AI发现药物进入最后试验阶段。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX Crew-17任务成功发射</a></div>
+              <div class="article-summary">4名宇航员送往国际空间站。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">抗NMDA受体脑炎确诊高危患者</a></div>
+              <div class="article-summary">HN社区高度关注burntsushi.net个人经历分享。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国夏粮丰收在望</a></div>
+              <div class="article-summary">智慧农机应用提升农业生产效率。</div>
+            </div>
+        <div class="section-header red sec-break">📊 文化/社会/娱乐 共 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">美国人游戏调查报告：三分之二美国人现在都是玩家</a></div>
+              <div class="article-summary">ESA/YouGov调查显示2.12亿美国人每周至少玩1小时游戏，Gen Alpha/Z超80%。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Amazon取消Stargate重启剧集</a></div>
+              <div class="article-summary">Variety独家：Martin Gero版本因&quot;缺乏广泛吸引力&quot;被砍。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">PlayStation State of Play：Wolverine/God of War新作公布</a></div>
+              <div class="article-summary">Sony回归核心单人游戏战略，Verge深度分析。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Pokémon Champions 6月17日登陆移动端</a></div>
+              <div class="article-summary">Mega Raichu X/Y首次引入。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Pokémon Company公布签名能力：Supernatural独立为Supernatural Health</a></div>
+              <div class="article-summary">Meta旗下健身游戏转独立公司。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国女排世界联赛未能赢下开门红</a></div>
+              <div class="article-summary">年轻队伍需要快速成长，澎湃报道。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">&quot;被围困的村支书&quot;网暴事件</a></div>
+              <div class="article-summary">澎湃专访引发关于防灾和网络暴力的讨论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Console Pedals：把N64卡带变成吉他效果器</a></div>
+              <div class="article-summary">HN创意硬件项目，N64卡带变身音乐设备。</div>
+            </div>
+        <div class="section-header red sec-break">📈 今日关注点总结 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">NVIDIA RTX Spark冲击PC市场</a></div>
+              <div class="article-summary">端侧AI赛道全面开启</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic IPO 10月上市</a></div>
+              <div class="article-summary">AI行业资本化里程碑</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">微软Build 2026</a></div>
+              <div class="article-summary">Surface新品 + Agent平台 + 与OpenAI分手</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Google Gemma 4 12B</a></div>
+              <div class="article-summary">开源多模态新标杆</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">厄尔尼诺形成</a></div>
+              <div class="article-summary">大宗商品/能源板块需密切跟踪</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">苹果调整眼镜路线图</a></div>
+              <div class="article-summary">Vision Pro后续取消，AI眼镜成新焦点</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Elixir 1.20类型化</a></div>
+              <div class="article-summary">函数式编程语言进入新纪元</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">黄金ETF资金流出</a></div>
+              <div class="article-summary">短期震荡不改中长期配置逻辑 *📝 本简报由 AI 自动生成，数据来源包括 Reuters、BBC、Guardian、HN、Verge、36氪、澎湃、Bloomberg 等 20+ 来源。部分内容可能存在时间差，请以官方渠道为准。*</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

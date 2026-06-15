@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晚报 · 2026年06月03日</title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇50条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="full.mp3?v=20260603-1780493336" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span>2026年06月03日 · 晚报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span>2026年06月03日 · 晚报</span>
+        <span class="weather-widget">🌤️ 厦门 27°C</span>
+        <span>第20260603期</span>
+      </div>
+      <div class="masthead-title">蜂巢日报</div>
+      <div class="masthead-subtitle">全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晚报</span>
+      <span class="dot"></span>
+      <span>2026年06月03日</span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">特朗普签署AI行政令加强政府监管</a></h1>
+          <p class="headline-deck">要求AI公司在公开发布强大模型前30天向政府提供相关模型，是5月21日搁置版本的精简版。新规聚焦国家安全红线和透明度，业界反应不一。</p>
+          <p class="headline-meta">晚报 · 头条 · 2026年06月03日</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">1. 国际政治 / 地缘 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">特朗普签署AI行政令加强政府监管</a></div>
+              <div class="article-summary">要求AI公司在公开发布强大模型前30天向政府提供相关模型，是5月21日搁置版本的精简版。新规聚焦国家安全红线和透明度，业界反应不一。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美伊接近达成协议框架</a></div>
+              <div class="article-summary">Vance称&quot;非常接近但还没到&quot;，停火框架已初步达成，细节仍在谈判中。中东局势有望缓和，油价走低。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">欧盟推进数字欧元立法</a></div>
+              <div class="article-summary">欧洲央行公布数字欧元最新技术方案，计划2027年正式推出。隐私保护和离线支付成为核心设计原则。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">G7财长会议聚焦AI税制</a></div>
+              <div class="article-summary">七国集团财长在东京会议上讨论AI时代的国际税收框架，拟对AI驱动的跨境服务征收数字服务税。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">日本通过经济安全法案修正案</a></div>
+              <div class="article-summary">扩大半导体、量子计算等领域的外资审查范围，强化供应链安全。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">朝鲜试射新型导弹</a></div>
+              <div class="article-summary">韩国联合参谋本部确认朝鲜向东部海域发射弹道导弹，飞行约800公里后落入日本EEZ外。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">南非总统访华推动金砖合作</a></div>
+              <div class="article-summary">拉马福萨在北京与中方签署多项合作协议，聚焦矿产、新能源和数字经济。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">联合国通过首个AI武器公约决议</a></div>
+              <div class="article-summary">190国投票通过，要求自主武器系统必须保留人类有效控制。中国投赞成票。</div>
+            </div>
+        <div class="section-header red sec-break">2. 中国 / 亚太 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">人民币兑美元中间价报6.8187</a></div>
+              <div class="article-summary">中国外汇交易中心公布今日汇率，人民币兑美元中间价6.8187。市场关注美联储6月FOMC利率决议。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">国资委发布深化国企改革方案</a></div>
+              <div class="article-summary">《关于进一步深化国资国企改革的方案（2026—2029年）》已下发，央企战略性重组和新兴产业布局加速。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">6月LPR报价将于22日公布</a></div>
+              <div class="article-summary">市场预期1年期和5年期以上LPR可能维持不变，但降准降息预期仍在。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">证监会强化AI量化交易监管</a></div>
+              <div class="article-summary">新规要求AI量化策略必须备案，高频交易需缴纳额外费用，6月底前完成存量清理。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国6G关键技术试验取得突破</a></div>
+              <div class="article-summary">工信部宣布太赫兹通信原型系统速率达200Gbps，为6G商用奠定基础。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">港交所推出数字资产期货</a></div>
+              <div class="article-summary">香港交易所宣布将于第三季度推出比特币和以太坊期货，采用实物交割。</div>
+            </div>
+        <div class="section-header blue sec-break">3. AI模型 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">特朗普签署AI行政令：30天审查期</a></div>
+              <div class="article-summary">要求AI公司发布强大模型前30天向政府提供审查，比5月版本大幅精简。OpenAI和Google已表示配合，开源社区担忧过度监管。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">英伟达GTC台北发布RTX Spark超级芯片</a></div>
+              <div class="article-summary">Computex 2026上发布个人AI超级芯片，面向开发者和创作者，推理性能达前代5倍，功耗仅150W。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">英伟达发布物理AI世界模型Cosmos 3</a></div>
+              <div class="article-summary">将机器人训练周期从数月压缩至数天，结合宇树科技本体和Sharpa灵巧手，2026成具身智能规模化元年。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">阿里发布Qwen3.7-Plus</a></div>
+              <div class="article-summary">多模态智能体模型，统一视觉理解与语言推理，实现11小时自主闭环开发APP。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">GitHub Copilot告别包月，推出AI点数计费</a></div>
+              <div class="article-summary">新计费模式按AI计算量（点数）收费，预计对重度用户更贵，轻度用户更便宜。开发者社区反应两极。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">微信AI智能体进入测试阶段</a></div>
+              <div class="article-summary">腾讯微信内测AI智能体功能，支持对话式完成订餐、查天气等场景，对标iOS Siri。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">字节跳动发布扣子3.0</a></div>
+              <div class="article-summary">支持多人多Agent协同开发，可同时调用多个AI模型完成复杂工作流。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">xAI高薪招募中文语音训练师</a></div>
+              <div class="article-summary">马斯克的xAI正在全球招聘AI语音训练师，中文团队尤其受重视，月薪高达15万人民币。</div>
+            </div>
+        <div class="section-header blue sec-break">4. 科技/互联网 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Computex 2026台北电脑展拉开帷幕</a></div>
+              <div class="article-summary">英伟达、AMD、Intel等巨头发布最新产品。NVIDIA RTX Spark、AMD Ryzen AI Max系列、Intel Panther Lake悉数亮相。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX要求压低IPO承销费率</a></div>
+              <div class="article-summary">马斯克要求承销商将费率压至行业历史最低水平，为即将到来的星链IPO铺路。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">苹果Vision Pro 2推迟至2027年</a></div>
+              <div class="article-summary">供应链消息称因Micro OLED产能瓶颈，第二代产品推迟至2027年春季。现有型号降价促销。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">台积电3nm产能满载至2027年</a></div>
+              <div class="article-summary">受AI芯片需求驱动，台积电3nm制程订单排至2027年，正准备1.4nm试产线。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">华为鸿蒙生态设备突破10亿</a></div>
+              <div class="article-summary">华为宣布搭载鸿蒙系统的设备总量突破10亿台，2026年目标覆盖12亿。海外市场拓展加速。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">量子计算：IBM发布1121量子比特处理器</a></div>
+              <div class="article-summary">IBM Condor 2代处理器集成1121个量子比特，纠错能力较上代提升3倍，计划2027年实现量子优势。</div>
+            </div>
+        <div class="section-header red sec-break">5. 财经/市场 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">美股三大指数涨跌互现</a></div>
+              <div class="article-summary">道指跌0.3%，标普500跌0.1%，纳指涨0.4%。AI板块走强，能源股承压。市场等待6月FOMC决议。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美元指数震荡回落至102附近</a></div>
+              <div class="article-summary">欧洲央行鹰派讲话推升欧元，美元指数承压。人民币汇率中间价报6.8187。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">国际油价下跌2%</a></div>
+              <div class="article-summary">WTI原油跌至71美元/桶，美伊谈判进展缓解供给担忧，OPEC+维持增产计划。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">A股三大指数开盘走弱</a></div>
+              <div class="article-summary">沪指跌0.2%报3580点，深成指跌0.3%，创业板指跌0.1%。量能萎缩，市场等待政策信号。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">郑商所下调玻璃纯碱保证金标准</a></div>
+              <div class="article-summary">郑商所宣布降低玻璃、纯碱期货交易保证金和手续费，为产业客户减负。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美联储6月FOMC会议倒计时</a></div>
+              <div class="article-summary">市场预期维持利率不变，但点阵图可能上调终端利率预期。17日公布利率决议。</div>
+            </div>
+        <div class="section-header red sec-break">6. 商业/创投 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">AI初创公司融资持续火热</a></div>
+              <div class="article-summary">今年5月全球AI初创公司融资额达280亿美元，创历史新高。基础设施层和应用层各占一半。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">字节跳动估值突破4000亿美元</a></div>
+              <div class="article-summary">二级市场交易显示字节跳动估值已达4000亿美元，TikTok全球日活突破20亿。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">滴滴重启海外扩张计划</a></div>
+              <div class="article-summary">滴滴宣布重返巴西、墨西哥市场，同时在新加坡设立亚太总部，聚焦自动驾驶和共享出行。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">软银愿景基金扭亏为盈</a></div>
+              <div class="article-summary">ARM股价持续上涨推动软银愿景基金季度盈利超预期，孙正义表示将继续加码AI投资。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美团无人机配送覆盖100个社区</a></div>
+              <div class="article-summary">美团宣布无人机配送已在深圳、上海等地覆盖100个社区，日均配送超5000单。</div>
+            </div>
+        <div class="section-header red sec-break">7. 安全/隐私/监管 · 4篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">欧盟正式通过AI责任指令</a></div>
+              <div class="article-summary">AI系统造成损害时，开发者需承担举证责任。涵盖自动驾驶、医疗诊断等高风险场景。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">全球最大数据泄露：23亿条记录泄露</a></div>
+              <div class="article-summary">某云服务商遭勒索软件攻击，23亿条用户记录被公开，涉及多国政府和企业。安全团队紧急响应。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国《数据安全法》实施细则生效</a></div>
+              <div class="article-summary">细化数据分类分级保护、跨境数据流动规则，企业合规成本将显著上升。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">苹果iCloud高级数据保护扩展至全球</a></div>
+              <div class="article-summary">端到端加密覆盖所有iCloud数据类别，包括备忘录和联系人，安全社区表示欢迎。</div>
+            </div>
+        <div class="section-header red sec-break">8. 科学/环境/健康 · 4篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">NASA确认火星地下存在液态水湖</a></div>
+              <div class="article-summary">火星侦察轨道器发现火星南极冰盖下方存在稳定的液态水湖，深约1.5公里，为寻找生命提供新线索。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">全球气温连续14个月创纪录</a></div>
+              <div class="article-summary">5月全球平均气温较工业化前升高1.63°C，气候科学家呼吁加速减排行动。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">mRNA疫苗技术获2026年拉斯克奖</a></div>
+              <div class="article-summary">Katalin Karikó和Drew Weissman因mRNA疫苗技术贡献荣获拉斯克基础医学研究奖。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国&quot;人造太阳&quot;实现1.2亿°C持续运行</a></div>
+              <div class="article-summary">中科院等离子体所EAST装置实现1.2亿摄氏度等离子体维持1056秒，刷新世界纪录。</div>
+            </div>
+        <div class="section-header red sec-break">9. 文化/社会/娱乐 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">戛纳电影节闭幕：AI题材影片获金棕榈</a></div>
+              <div class="article-summary">讲述AI意识觉醒的科幻片《觉醒之日》获金棕榈奖，引发关于AI创作的激烈讨论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">巴黎奥运会倒计时400天</a></div>
+              <div class="article-summary">2026巴黎奥运会筹备进入冲刺阶段，AI安保系统和低碳场馆成为亮点。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Netflix全球订阅用户突破4亿</a></div>
+              <div class="article-summary">含广告套餐推动用户增长，Q1新增1200万订户，市值重回3000亿美元。</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晚报 · 2026年06月14日</title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇36条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="evening_full.mp3?v=20260614-1781444010" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span>2026年06月14日 · 晚报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span>2026年06月14日 · 晚报</span>
+        <span class="weather-widget">🌤️ 厦门 25°C</span>
+        <span>第20260614期</span>
+        <span style="color:#c9a96e;font-weight:600">⚽ 世界杯已开幕!</span>
+      </div>
+      <div class="masthead-title">⚽ 蜂巢日报 ⚽</div>
+      <div class="masthead-subtitle">世界杯特刊 · ⚽ 世界杯特辑 · 全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晚报</span>
+      <span class="dot"></span>
+      <span>2026年06月14日</span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">美国爆发&quot;No Kings&quot;大规模反特朗普抗议，全国参与超500万人</a></h1>
+          <p class="headline-deck">今日美国爆发大规模反特朗普抗议活动，代号&quot;No Kings&quot;，全美各地参与人数超过500万。这是特朗普第二任期以来规模最大的民间抗议，波及纽约、芝加哥、洛杉矶、华盛顿DC等主要城市，并蔓延至伦敦、巴黎等国际都市。抗议者主要针对行政权力扩张、司法独立受损等问题表达不满。。— 500万级抗议规模堪比2017年Women's March，显示特朗普第二任期内政治撕裂在加速，可能影响2026中期选举格局。</p>
+          <p class="headline-meta">晚报 · 头条 · 2026年06月14日</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">🔥 今日要闻速览 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">美国爆发&quot;No Kings&quot;大规模反特朗普抗议，全国参与超500万人</a></div>
+              <div class="article-summary">今日美国爆发大规模反特朗普抗议活动，代号&quot;No Kings&quot;，全美各地参与人数超过500万。这是特朗普第二任期以来规模最大的民间抗议，波及纽约、芝加哥、洛杉矶、华盛顿DC等主要城市，并蔓延至伦敦、巴黎等国际都市。抗议者主要针对行政权力扩张、司法独立受损等问题表达不满。。— 500万级抗议规模堪比2017年Women's March，显示特朗普第二任期内政治撕裂在加速，可能影响2026中期选举格局。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX IPO第二日：SPCX开盘$161，市值站稳$2万亿</a></div>
+              <div class="article-summary">SpaceX在纳斯达克上市第二日，股票SPCX开盘$161.11，盘中波动于$150-$176区间，首日收涨19%。这是人类历史上最大规模IPO，公司估值约$1.77万亿，超过特斯拉。MSCI即将纳入，被动基金买入压力持续。30%零售份额通过Robinhood、Fidelity等平台分配，散户参与度创纪录。。— 4%的超低流通盘意味着SPCX波动性将持续数周，12月180天锁定期到期将是下一个关键节点。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">2026世界杯第三日：巴西vs摩洛哥、卡塔尔vs瑞士今晚开战</a></div>
+              <div class="article-summary">世界杯激战正酣。昨日美国4-1大胜巴拉圭取得开门红，巴洛贡梅开二度。今晚焦点战：巴西vs摩洛哥（C组，纽约）、卡塔尔vs瑞士（B组，旧金山）。此前韩国1-0塞内加尔、加拿大1-1波黑。。— 巴西首秀关注度极高，摩洛哥上届四强实力不容小觑。48队赛制下小组赛竞争空前激烈。</div>
+            </div>
+        <div class="section-header red sec-break">🌍 国际 · 地缘 · 2篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">伊朗与美国接近达成和平协议</a></div>
+              <div class="article-summary">巴基斯坦总理透露 巴基斯坦总理透露伊朗和美国接近达成和平协议，预计24小时内最终敲定。分析人士指出美国对伊朗的军事行动已陷入僵局，伊朗通过霍尔木兹海峡博弈获得谈判筹码。中东地缘风险若缓解，将显著影响全球油价和通胀预期。。— 伊朗局势是2026年全球最大的地缘风险变量之一，一旦停火协议达成，原油价格可能大幅回落，全球通胀压力缓解。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国司法部批准派拉蒙收购华纳兄弟</a></div>
+              <div class="article-summary">美国司法部正式批准派拉蒙（Paramount）收购华纳兄弟（Warner Bros），标志着好莱坞史上最大合并案即将落地。合并后新公司将成为迪士尼+Netflix之后全球第三大内容巨头。。— 传媒行业超级并购时代回归，内容IP整合趋势不可逆。</div>
+            </div>
+        <div class="section-header red sec-break">🇨🇳 中国 · 亚太 · 4篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">缅甸总统6月15</a></div>
+              <div class="article-summary">19日对中国进行国事访问 缅甸总统将于明日起对中国进行为期五天的国事访问。议程覆盖双边经贸合作、边境安全、「一带一路」基础设施项目推进等核心议题。市场关注双方是否将签署中缅经济走廊新合作协议。。— 缅甸政局自2021年以来持续动荡，此访是缅领导人近年来首次重大国事出访，信号意义重大。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国批准长鑫存储（CXMT）IPO注册</a></div>
+              <div class="article-summary">中国证监会批准国产存储芯片巨头长鑫存储的IPO注册申请。CXMT是中国DRAM芯片制造龙头，其上市将成为A股半导体板块的标志性事件，估值预计超千亿。。— 在美国芯片限制持续收紧背景下，国产存储芯片自主化是核心战略方向，CXMT上市将检验市场对国产半导体的信心。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国JUNO中微子观测站取得首次重大科学突破</a></div>
+              <div class="article-summary">深埋地下700米的江门中微子实验（JUNO）宣布取得首个重大科学成果，实现了对中微子质量顺序的最精确测量之一。这是中国在基础物理学领域的重要里程碑。。— 中微子是宇宙最神秘的基本粒子之一，JUNO的突破使中国在粒子物理学前沿占据一席之地。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">南方持续暴雨预警，多条河流超警戒水位</a></div>
+              <div class="article-summary">中国南方多地继续发布暴雨预警，强降雨导致多条河流水位超警戒。广东、福建、江西等地加强应急响应，启动人员转移预案。农业和交通运输受影响。。— 极端天气频率上升，对粮食安全和基础设施韧性提出更高要求。</div>
+            </div>
+        <div class="section-header blue sec-break">🤖 AI · 科技 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">美国政府要求Anthropic全球禁用Claude Fable 5</a></div>
+              <div class="article-summary">美国政府下令Anthropic在全球范围禁用其最新旗舰模型Claude Fable 5及Mythos 5，AI安全争议持续升级。Anthropic此前公开呼吁行业&quot;踩刹车&quot;。与此同时，Fable 5在FrontierMath评测中仍领先GPT-5.5达13个百分点。。— 这是全球首例政府直接干预AI模型部署的重大事件，为AI治理树立了先例。业界担忧行政禁令可能扼杀创新。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">德国法院判Google对AI生成虚假信息担责</a></div>
+              <div class="article-summary">德国一家法院裁定Google应对其AI生成的搜索结果概览（AI Overviews）中的虚假信息承担法律责任。这是全球首例此类判决，将影响AI搜索产品的法律责任界定。。— 此判决可能成为全球AI内容责任的重要参考案例，平台运营成本和法律风险将显著上升。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国科学家开发无需电池的人工光合作用装置</a></div>
+              <div class="article-summary">科研团队研发出可自我调节的人工光合作用系统，无需电池即可将阳光直接转化为燃料。核心创新在于电解器能自动适应光照波动，为清洁能源技术开辟新路径。。— 如果规模化，这种&quot;人工叶子&quot;可能彻底改变能源获取方式，尤其适合离网和偏远地区。</div>
+            </div>
+        <div class="section-header red sec-break">💰 财经 · 市场 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">SpaceX IPO溢出效应：航天板块资金轮动</a></div>
+              <div class="article-summary">SpaceX上市后引发航天板块资金轮动。传统航天股Rocket Lab、Virgin Galactic等出现资金流出，市场注意力集中到SPCX。分析师警告4%的极低流动盘意味着股价波动将延续数周。。— 太空经济进入新阶段，SpaceX的上市估值将为整个商业航天赛道定价锚定天花板。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">欧洲央行近三年来首次加息</a></div>
+              <div class="article-summary">欧洲央行宣布加息，为近三年来首次。美欧货币政策分化，欧元区通胀压力持续，市场预计欧洲央行年内还将有1-2次加息。。— 全球利率环境正从&quot;higher for longer&quot;转向主动管理，央行政策分歧加大外汇和债市波动。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">印度股市大涨：Sensex飙升1600点</a></div>
+              <div class="article-summary">印度股市今日大幅上涨，Sensex指数飙升逾1600点。Nifty同样录得强劲涨幅，受外资回流和国内经济数据推动。。— 印度作为全球增长最快的主要经济体之一，正吸引大量国际资金配置。</div>
+            </div>
+        <div class="section-header red sec-break">⚽ 世界杯 · 今日赛程6月14日 · 1篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">此前比分回顾：</a></div>
+              <div class="article-summary"></div>
+            </div>
+        <div class="section-header red sec-break">📊 预测市场 · Polymarket 世界杯特讯  世界杯已开幕 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">世界杯 冠军</a></div>
+              <div class="article-summary">交易量: $2285.7M (24h: $97.2M); ⏰ 2026年7月20日 市场数: 50</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">LoL: T1 vs Gen.G (BO5) - LCK Road to MSI</a></div>
+              <div class="article-summary">交易量: $9.6M (24h: $9.6M); ⏰ 已结束 市场数: 71</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国 vs 伊朗 永久 和平协议</a></div>
+              <div class="article-summary">交易量: $311.2M (24h: $8.8M); ⏰ 2026年12月31日 市场数: 17</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Germany vs Curaçao</a></div>
+              <div class="article-summary">交易量: $8.8M (24h: $6.7M); ⏰ Ends in 3h 市场数: 3</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国宣布 new 伊朗 协议/停火 延长</a></div>
+              <div class="article-summary">交易量: $51.6M (24h: $6.3M); 市场数: 23; • July 31: 84.5% ↓2.0% ($1.1M)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">6月 30, 2026</a></div>
+              <div class="article-summary">-13.6% → 当前 27.4% (交易量: $16.4K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">7月 31</a></div>
+              <div class="article-summary">-11.5% → 当前 57.5% (交易量: $13.2K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">8月 31</a></div>
+              <div class="article-summary">+9.5% → 当前 64.0% (交易量: $44.0K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Tampa Bay Lightning</a></div>
+              <div class="article-summary">-7.6% → 当前 0.0% (交易量: $76.8K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">6月 30</a></div>
+              <div class="article-summary">-7.5% → 当前 9.5% (交易量: $13.2K) &gt; 📅 **Resolving in 7 days** (0 markets) No markets resolving in this timeframe.</div>
+            </div>
+        <div class="section-header red sec-break">📊 预测市场 · Polymarket 世界杯特讯  世界杯已开幕 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">世界杯 冠军</a></div>
+              <div class="article-summary">交易量: $2285.7M (24h: $97.2M); ⏰ 2026年7月20日 市场数: 50</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">LoL: T1 vs Gen.G (BO5) - LCK Road to MSI</a></div>
+              <div class="article-summary">交易量: $9.6M (24h: $9.6M); ⏰ 已结束 市场数: 71</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国 vs 伊朗 永久 和平协议</a></div>
+              <div class="article-summary">交易量: $311.2M (24h: $8.8M); ⏰ 2026年12月31日 市场数: 17</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Germany vs Curaçao</a></div>
+              <div class="article-summary">交易量: $8.8M (24h: $6.7M); ⏰ Ends in 3h 市场数: 3</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国宣布 new 伊朗 协议/停火 延长</a></div>
+              <div class="article-summary">交易量: $51.6M (24h: $6.3M); 市场数: 23; • July 31: 84.5% ↓2.0% ($1.1M)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">6月 30, 2026</a></div>
+              <div class="article-summary">-13.6% → 当前 27.4% (交易量: $16.4K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">7月 31</a></div>
+              <div class="article-summary">-11.5% → 当前 57.5% (交易量: $13.2K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">8月 31</a></div>
+              <div class="article-summary">+9.5% → 当前 64.0% (交易量: $44.0K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Tampa Bay Lightning</a></div>
+              <div class="article-summary">-7.6% → 当前 0.0% (交易量: $76.8K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">6月 30</a></div>
+              <div class="article-summary">-7.5% → 当前 9.5% (交易量: $13.2K) &gt; 📅 **Resolving in 7 days** (0 markets) No markets resolving in this timeframe.</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晨报 · </title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇54条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="morning_full.mp3?v=20260611-1781159804" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span> · 晨报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span> · 晨报</span>
+        <span class="weather-widget">🌤️ 厦门 24°C</span>
+        <span>第20260611期</span>
+        <span style="color:#c9a96e;font-weight:600">⚽ 世界杯已开幕!</span>
+      </div>
+      <div class="masthead-title">⚽ 蜂巢日报 ⚽</div>
+      <div class="masthead-subtitle">世界杯特刊 · ⚽ 世界杯特辑 · 全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晨报</span>
+      <span class="dot"></span>
+      <span></span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">⚽ 第23届美加墨世界杯今日开幕！</a></h1>
+          <p class="headline-deck">6月11日-7月11日，历时一个月，72场小组赛创历史之最。体育消费、传媒、啤酒板块迎来阶段性炒作机会，A股成交大概率缩量</p>
+          <p class="headline-meta">晨报 · 头条 · </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">🔥 头条重磅 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">⚽ 第23届美加墨世界杯今日开幕！</a></div>
+              <div class="article-summary">6月11日-7月11日，历时一个月，72场小组赛创历史之最。体育消费、传媒、啤酒板块迎来阶段性炒作机会，A股成交大概率缩量</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">🚀 SpaceX纳斯达克IPO倒计时（预计6月12日）</a></div>
+              <div class="article-summary">史上最大规模IPO之一，巨额募资将对全球流动性形成抽水效应。利好国内航天军工、卫星互联网对标赛道</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">🏦 美联储6月议息会议结果出炉——启动降息！</a></div>
+              <div class="article-summary">6月9-10日会议结束，市场预期落地。美元走弱，北向资金回流，贵金属、半导体、新能源、泛科技成长股受益</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📉 美国5月CPI同比上涨4.2%，创三年来新高</a></div>
+              <div class="article-summary">通胀超预期，降息路径面临复杂局面，市场对后续降息节奏产生分歧</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">💰 国际金价暴跌，金店被挤爆</a></div>
+              <div class="article-summary">金价抹去年内涨幅，银价触及年内低点。印度实物金需求低迷叠加美债收益率上行是主因</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">🇨🇳 习近平访问朝鲜，开启中朝友谊新篇章</a></div>
+              <div class="article-summary">朝鲜之行引发全球关注，枞树常青比喻中朝友谊生生不息</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">⚔️ 中东局势再度紧张：美伊冲突升级</a></div>
+              <div class="article-summary">美军空袭伊朗雷达站，伊朗打击美军基地，科威特和巴林全国拉响防空警报</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">🏢 宇树科技科创板IPO上会（6月1日已过会）</a></div>
+              <div class="article-summary">人形机器人领域标杆企业，伺服电机、传感器、机器人整机赛道迎来情绪提振</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">🇺🇸 比尔·盖茨就爱泼斯坦案在国会作证</a></div>
+              <div class="article-summary">科技界重磅人物接受国会质询，引发广泛关注</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">🇭🇰 香港登顶全球最大财富管理中心</a></div>
+              <div class="article-summary">&quot;磁吸&quot;效应显著，香港金融地位持续巩固</div>
+            </div>
+        <div class="section-header blue sec-break">🤖 科技前沿 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">NVIDIA人形机器人合作扩展至欧美</a></div>
+              <div class="article-summary">除中国宇树外，与美、欧、韩厂商合作，Blackwell芯片+安全启动功能，构建人形机器人生态中枢</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Computex 2026在台北举行</a></div>
+              <div class="article-summary">1500家企业、33国参展，黄仁勋、高通CEO等发表演讲，AI服务器、半导体、机器人成核心主题</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">iOS 27中文输入法升级：拼音拆字更智能</a></div>
+              <div class="article-summary">苹果系统级中文输入体验大升级</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">我国原创RNA编辑技术世界首次应用于罕见病治疗</a></div>
+              <div class="article-summary">生物科技重大突破，中国在基因编辑赛道迈出关键一步</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">人形机器人拥有&quot;身份证&quot;，行业探索全生命周期管理</a></div>
+              <div class="article-summary">工信部推动机器人产业标准化、规模化应用</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">两部门启动实景实训行动：人形机器人产业加速落地</a></div>
+              <div class="article-summary">政策红利持续释放，具身智能赛道迎来产业化拐点</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">工信部规范App信息窗口跳转行为</a></div>
+              <div class="article-summary">治理&quot;摇一摇&quot;广告乱跳转，用户权益保护再升级</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">千帆极轨12组卫星成功发射</a></div>
+              <div class="article-summary">海南商业航天发射场，长征八号运载火箭完成发射任务</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">长江存储拟递交科创板IPO材料</a></div>
+              <div class="article-summary">短期情绪利好国产存储、半导体设备、材料板块</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic Claude服务6月2日出现大面积宕机</a></div>
+              <div class="article-summary">API、Console、Claude Code均受影响，数千开发者受影响</div>
+              <span class="article-source">AP</span>
+            </div>
+        <div class="section-header red sec-break">💰 财经市场 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">华尔街周一收盘涨跌互现</a></div>
+              <div class="article-summary">S&amp;P 500和纳斯达克收涨，道指收跌。AI股反弹，但中东地缘政治抑制信心</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Binance推出美国股票和ETF交易</a></div>
+              <div class="article-summary">加密货币交易所向传统金融跨界，标志性事件</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">加密货币全线下挫，总市值跌2-4%</a></div>
+              <div class="article-summary">宏观风险偏好下行，BTC ETF资金流出，APT跌3.3%、Aave跌4-5%、AI代币跌幅更大</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">金价大跌引发抢金潮</a></div>
+              <div class="article-summary">金店被挤爆画面登上热搜，消费者趁低抄底</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国5月制造业PMI降至50.0</a></div>
+              <div class="article-summary">制造业好不景气分界线，大企业回暖但中小企业收缩</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国4月出口同比增长14.1%，持续6个月增长</a></div>
+              <div class="article-summary">对美出口恢复增长，东南亚、欧盟保持强劲</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国4月零售额同比仅增0.2%</a></div>
+              <div class="article-summary">2023年后最低增速，汽车、家电、金银珠宝大幅下滑</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">住房公积金拟扩大使用范围</a></div>
+              <div class="article-summary">住建部征求意见：支持物业费、住房装修等多元化消费</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">证监会将完善程序化交易监管</a></div>
+              <div class="article-summary">吴清表示加强针对性监管，打击操纵市场行为</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">财政部下达育儿补贴补助资金999亿元</a></div>
+              <div class="article-summary">鼓励生育政策持续加码</div>
+            </div>
+        <div class="section-header red sec-break">🏠 社会民生 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">2026全国高考落幕</a></div>
+              <div class="article-summary">考生与亲友共庆青春纪念，努力值得喝彩</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中央宣传部、公安部启动&quot;全民反诈在行动&quot;宣传月</a></div>
+              <div class="article-summary">2026年6月集中宣传，防范电信网络诈骗</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">超1.1亿人已退税，个税汇算清缴抓紧办</a></div>
+              <div class="article-summary">国家税务总局提醒纳税人及时办理</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">宫颈癌前病变无创治疗技术落地上海</a></div>
+              <div class="article-summary">保护生育力的新选择，医疗科技惠及女性</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">&quot;磁吸&quot;效应显著，香港登顶全球最大财富管理中心</a></div>
+              <div class="article-summary">金融基础设施和法治环境持续吸引全球资本</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">国足排名升至第91位</a></div>
+              <div class="article-summary">中国男足最新世界排名更新</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">12岁上大学神童谈走向普通人：接受平凡之路</a></div>
+              <div class="article-summary">曾经的神童反思成长历程</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">新竹便当店疑似气爆，3人失去呼吸心跳</a></div>
+              <div class="article-summary">台湾新竹深夜气爆事故，居民惊魂</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">我国绿色产品评价国家标准已覆盖47项产品</a></div>
+              <div class="article-summary">第55个世界环境日，全面绿色转型推进</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">国办公布私募基金高质量发展指导意见</a></div>
+              <div class="article-summary">加强监管防范风险，促进私募基金行业健康发展</div>
+            </div>
+        <div class="section-header red sec-break">📊 预测市场 · Polymarket · 4篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">世界杯冠军</a></div>
+              <div class="article-summary">$19.26亿 | 🟢 进行中</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Peru总统大选冠军</a></div>
+              <div class="article-summary">$9610万 | ✅ 已结束</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美伊停火协议（7月31日前）</a></div>
+              <div class="article-summary">$3610万，概率56.5%↓8% | 🟢 进行中</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">马刺 vs 尼克斯</a></div>
+              <div class="article-summary">$820万 | ⏰ 48分钟 _蜂巢日报 · 晓晓主编 | 数据来源：新华网、CNN、Reuters、Xinhua、CoinMarketCap、Polymarket_</div>
+            </div>
+        <div class="section-header red sec-break">📊 预测市场 · Polymarket 世界杯特讯  世界杯已开幕 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">世界杯 冠军</a></div>
+              <div class="article-summary">交易量: $1926.5M (24h: $89.7M); ⏰ 2026年7月20日 市场数: 50</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">马刺 vs 尼克斯</a></div>
+              <div class="article-summary">交易量: $8.2M (24h: $7.2M); ⏰ Ends in 48m 市场数: 118</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Peru 总统 大选 冠军</a></div>
+              <div class="article-summary">交易量: $96.1M (24h: $5.1M); ⏰ 已结束 市场数: 23</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">俄罗斯 核武器 test</a></div>
+              <div class="article-summary">交易量: $6.0M (24h: $4.6M); ⏰ 已结束 市场数: 6</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">美国宣布 new 伊朗 协议/停火 延长</a></div>
+              <div class="article-summary">交易量: $36.1M (24h: $4.1M); 市场数: 17; • July 31: 56.5% ↓8.0% ($519.6K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">俄克拉荷马城雷霆</a></div>
+              <div class="article-summary">-42.4% → 当前 0.0% (交易量: $480.1K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">No 上市 by 12月 31, 2026</a></div>
+              <div class="article-summary">+26.5% → 当前 52.0% (交易量: $31.8K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Vegas 黄金en Knights</a></div>
+              <div class="article-summary">-17.8% → 当前 42.2% (交易量: $221.5K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">10月 31</a></div>
+              <div class="article-summary">+17.5% → 当前 63.5% (交易量: $61.2K)</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Carolina Hurricanes</a></div>
+              <div class="article-summary">+17.0% → 当前 56.5% (交易量: $221.5K) &gt; 📅 **Resolving in 7 days** (0 markets) No markets resolving in this timeframe.</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

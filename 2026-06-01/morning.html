@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晨报 · 2026年06月01日</title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇92条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="full.mp3?v=20260601-1780304305" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span>2026年06月01日 · 晨报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span>2026年06月01日 · 晨报</span>
+        <span class="weather-widget">🌤️ 厦门 24°C</span>
+        <span>第20260601期</span>
+      </div>
+      <div class="masthead-title">蜂巢日报</div>
+      <div class="masthead-subtitle">全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晨报</span>
+      <span class="dot"></span>
+      <span>2026年06月01日</span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">Nvidia N1X Arm 笔记本处理器 Computex 前夜曝光</a></h1>
+          <p class="headline-deck">Nvidia、Microsoft、Arm 三方同时预热 N1X 新芯片，Computex 主题演讲定于周日晚上举行</p>
+          <p class="headline-meta">晨报 · 头条 · 2026年06月01日</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">🔥 今日聚焦 TOP 10 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Nvidia N1X Arm 笔记本处理器 Computex 前夜曝光</a></div>
+              <div class="article-summary">Nvidia、Microsoft、Arm 三方同时预热 N1X 新芯片，Computex 主题演讲定于周日晚上举行</div>
+              <span class="article-source">FT</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">OpenAI Codex 新增 Windows 屏幕操控能力</a></div>
+              <div class="article-summary">Mac 之后扩展到 Windows，可远程通过 ChatGPT app 管理和审查任务，AI 桌面操控时代全面展开</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX 获 40 亿美元「金穹顶」导弹追踪卫星合同</a></div>
+              <div class="article-summary">为特朗普政府的昂贵防御系统构建卫星星座，IPO 如火如荼</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Verge 深度分析: SpaceX IPO &quot;对 Musk 好，对你不好&quot;</a></div>
+              <div class="article-summary">史上最大规模 IPO，本质是金融虚无主义的终极形态</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Cloudflare Turnstile 被曝要求 WebGL 指纹识别</a></div>
+              <div class="article-summary">HN 505 分热帖，隐私界震惊：绕过 CAPTCHA 的新方式要求更侵入性的用户指纹</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">肌酸补充剂被证可减缓阿尔茨海默认知衰退 30%</a></div>
+              <div class="article-summary">HN 468 分，数百万健身人士服用的肌酸竟能提升大脑能量水平并延缓认知退化</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Rockstar Games 开发者正式成立工会</a></div>
+              <div class="article-summary">GTA VI 开发者在裁员风波后成立工会，准备将公司告上法庭</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Reddit 上 Codex 演示: 无 sudo 也能操控 PC</a></div>
+              <div class="article-summary">368 分 HN 热帖，Codex 找到了&quot;绕过&quot;无 root 权限的解决方案</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Meta 正式推出 Instagram/Facebook/WhatsApp 付费订阅</a></div>
+              <div class="article-summary">15 分 HN 热帖，含 AI 计划，社交平台全面转向订阅制</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国 5 月 PMI 数据出炉，经济总体产出保持扩张</a></div>
+              <div class="article-summary">高技术制造业延续扩张态势，服务业和建筑业保持景气</div>
+            </div>
+        <div class="section-header red sec-break">🌍 国际政治/地缘 8 条 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">关于&quot;七一勋章&quot;提名建议人选的公示</a></div>
+              <div class="article-summary">官方发布七一勋章提名建议人选公示，这是党内最高荣誉的重要评选程序。。七一勋章是中国党内最高荣誉，提名公示体现选拔的严肃性和透明度。 💬 官方发布七一勋章提名建议人选公示，这是党内最高荣誉的重要评选程序。 🔗 WHY: 七一勋章是中国党内最高荣誉，提名公示体现选拔的严肃性和透明度。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX 获 40 亿美元&quot;金穹顶&quot;卫星合同</a></div>
+              <div class="article-summary">特朗普政府授予 SpaceX 一份价值 40 亿美元的合同，建造导弹追踪卫星群。。这是美国导弹防御系统的重大升级，&quot;金穹顶&quot;概念源于里根时代的星球大战计划。 💬 特朗普政府授予 SpaceX 一份价值 40 亿美元的合同，建造导弹追踪卫星群。 🔗 WHY: 这是美国导弹防御系统的重大升级，&quot;金穹顶&quot;概念源于里根时代的星球大战计划。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">特朗普拟推进伊朗新协议，同时伊朗封锁霍尔木兹海峡</a></div>
+              <div class="article-summary">特朗普团队希望他接受此前已被拒绝的伊朗协议，而伊朗正用小型&quot;蚊式&quot;快艇封锁海峡。。霍尔木兹海峡承载全球约 20% 石油运输，任何封锁都将冲击全球能源市场。 💬 特朗普团队希望他接受此前已被拒绝的伊朗协议，而伊朗正用小型&quot;蚊式&quot;快艇封锁海峡。 🔗 WHY: 霍尔木兹海峡承载全球约 20% 石油运输，任何封锁都将冲击全球能源市场。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">北约拟邀海湾四国参加年度峰会</a></div>
+              <div class="article-summary">伊朗战事考验跨大西洋联盟，大西洋两岸裂痕加深。 💬 伊朗战事考验跨大西洋联盟，大西洋两岸裂痕加深。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">加州起诉 23andMe 基因数据泄露案</a></div>
+              <div class="article-summary">总检察长对 Chrome Holding 提起诉讼，指控未能保护 690 万用户基因数据。。基因数据泄露无法&quot;改密码&quot;，影响是终身且不可逆的。 💬 总检察长对 Chrome Holding 提起诉讼，指控未能保护 690 万用户基因数据。 🔗 WHY: 基因数据泄露无法&quot;改密码&quot;，影响是终身且不可逆的。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">United Airlines 767 因蓝牙名称触发警报折返纽瓦克</a></div>
+              <div class="article-summary">HN 257 分：乘客的蓝牙设备名称触发机上安全警报，飞机被迫折返。。航空安全的新挑战——数字设备的意外触发。 💬 HN 257 分：乘客的蓝牙设备名称触发机上安全警报，飞机被迫折返。 🔗 WHY: 航空安全的新挑战——数字设备的意外触发。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">白宫 Aliens.gov 网站称 ICE 逮捕 700+ 美国公民</a></div>
+              <div class="article-summary">移民执法争议持续升温，公民权利组织强烈反应。 💬 移民执法争议持续升温，公民权利组织强烈反应。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">伊朗互联网在三个月断网后开始恢复</a></div>
+              <div class="article-summary">WIRED 深度报道世界最长互联网断网事件之一的后果。 💬 WIRED 深度报道世界最长互联网断网事件之一的后果。</div>
+            </div>
+        <div class="section-header red sec-break">🇨🇳 中国/亚太 10 条 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">5 月份 PMI 数据出炉：经济总体产出保持扩张</a></div>
+              <div class="article-summary">国家统计局数据显示，5月制造业PMI保持扩张，高技术制造业PMI连续16个月扩张。。经济复苏&quot;分化&quot;格局持续——传统制造业承压，高技术产业韧性凸显。 💬 国家统计局数据显示，5月制造业PMI保持扩张，高技术制造业PMI连续16个月扩张。 🔗 WHY: 经济复苏&quot;分化&quot;格局持续——传统制造业承压，高技术产业韧性凸显。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">最高检：2025 年未成年人犯罪和侵害未成年人犯罪实现&quot;双下降&quot;</a></div>
+              <div class="article-summary">最高检发布数据，未成年人犯罪和侵害未成年人犯罪案件数量均有所下降。。反映未成年人司法保护和犯罪预防工作取得成效。 💬 最高检发布数据，未成年人犯罪和侵害未成年人犯罪案件数量均有所下降。 🔗 WHY: 反映未成年人司法保护和犯罪预防工作取得成效。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">6 月起这些新规将施行</a></div>
+              <div class="article-summary">涉及食品安全监管、商业秘密保护、&quot;幽灵外卖&quot;整治等多领域新规6月起实施。 💬 涉及食品安全监管、商业秘密保护、&quot;幽灵外卖&quot;整治等多领域新规6月起实施。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">关停三年后，天涯社区今起开放访问</a></div>
+              <div class="article-summary">天涯社区恢复只读访问，争取6月逐步恢复互动功能。。中国互联网&quot;活化石&quot;的回归，一代网民的集体记忆重启。 💬 天涯社区恢复只读访问，争取6月逐步恢复互动功能。 🔗 WHY: 中国互联网&quot;活化石&quot;的回归，一代网民的集体记忆重启。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">十大券商看后市：A股短线进入高波动震荡反复期</a></div>
+              <div class="article-summary">券商建议配置适当再均衡，短线市场不确定性增加。 💬 券商建议配置适当再均衡，短线市场不确定性增加。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">人物｜被 AI 吞没的人：数据劳工的创伤与沉默</a></div>
+              <div class="article-summary">澎湃世界观深度报道，揭露 AI 训练数据背后劳工的真实处境和精神创伤。。AI 繁荣背后的沉默代价——数据标注员的心理健康危机。 💬 澎湃世界观深度报道，揭露 AI 训练数据背后劳工的真实处境和精神创伤。 🔗 WHY: AI 繁荣背后的沉默代价——数据标注员的心理健康危机。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">历史上的今天 | 1950 年 6 月 1 日，新中国第一个儿童节</a></div>
+              <div class="article-summary">76 年前的今天，新中国迎来了第一个国际儿童节。 💬 76 年前的今天，新中国迎来了第一个国际儿童节。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">鞠萍姐姐退休了（澎湃早晚报）</a></div>
+              <div class="article-summary">陪伴几代人成长的央视少儿节目主持人鞠萍正式退休。 💬 陪伴几代人成长的央视少儿节目主持人鞠萍正式退休。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">习近平法治文选第一卷英文版出版发行</a></div>
+              <div class="article-summary">新华社报道，面向国际读者推广中国法治建设经验。 💬 新华社报道，面向国际读者推广中国法治建设经验。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国 EV 在欧洲市场份额继续上升</a></div>
+              <div class="article-summary">尽管欧盟关税提高，中国品牌仍在欧洲市场扩张。 💬 尽管欧盟关税提高，中国品牌仍在欧洲市场扩张。</div>
+            </div>
+        <div class="section-header blue sec-break">🤖 AI  模型 12 条 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">OpenAI Codex 新增 Windows 屏幕控制能力</a></div>
+              <div class="article-summary">Mac 之后扩展至 Windows，Codex 可以&quot;看&quot;你的屏幕并执行操作，可通过 ChatGPT app 远程管理任务。。真正的&quot;AI 操控桌面&quot;时代——不再只是聊天，而是直接操作你的电脑。 💬 Mac 之后扩展至 Windows，Codex 可以&quot;看&quot;你的屏幕并执行操作，可通过 ChatGPT app 远程管理任务。 🔗 WHY: 真正的&quot;AI 操控桌面&quot;时代——不再只是聊天，而是直接操作你的电脑。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Reddit 用户展示 Codex 无需 sudo 即可操控 PC</a></div>
+              <div class="article-summary">HN 368 分：Codex 找到了在无 root 权限环境下的&quot;变通&quot;方案。。这表明 AI agent 的自主能力正在突破系统权限限制。 💬 HN 368 分：Codex 找到了在无 root 权限环境下的&quot;变通&quot;方案。 🔗 WHY: 这表明 AI agent 的自主能力正在突破系统权限限制。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">1-Bit Bonsai Image 4B：本地设备图片生成新突破</a></div>
+              <div class="article-summary">HN 282 分：1-bit 量化模型让 4B 参数图片生成可在本地设备运行。。边缘 AI 推理的重大进展，高质量图像生成不再依赖云端。 💬 HN 282 分：1-bit 量化模型让 4B 参数图片生成可在本地设备运行。 🔗 WHY: 边缘 AI 推理的重大进展，高质量图像生成不再依赖云端。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Verge | AI 骗徒用 AI 生成黑人形象卖 Shein 垃圾货</a></div>
+              <div class="article-summary">揭秘 TikTok 上 AI 生成虚假黑人形象的营销骗局，利用种族和同情心销售廉价商品。 💬 揭秘 TikTok 上 AI 生成虚假黑人形象的营销骗局，利用种族和同情心销售廉价商品。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Needle: 将 Gemini 工具调用蒸馏进 26M 参数模型</a></div>
+              <div class="article-summary">HN 热门项目，小模型能力大突破。 💬 HN 热门项目，小模型能力大突破。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic 推出 Claude for Small Business</a></div>
+              <div class="article-summary">连接 Quickbooks、PayPal、DocuSign，可自动处理工资、发票、销售。 💬 连接 Quickbooks、PayPal、DocuSign，可自动处理工资、发票、销售。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Meta AI 推出&quot;完全私密&quot;加密聊天</a></div>
+              <div class="article-summary">用户离开后消息自动消失，但 Meta 同步禁止 Threads 屏蔽其 AI 账号。 💬 用户离开后消息自动消失，但 Meta 同步禁止 Threads 屏蔽其 AI 账号。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">WIRED 封面故事 | AI 代理让科技世界陷入混乱</a></div>
+              <div class="article-summary">Steven Levy 撰文讲 Claude Code 等 AI Agent 开启了计算领域的最大变革。 💬 Steven Levy 撰文讲 Claude Code 等 AI Agent 开启了计算领域的最大变革。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Domain expertise has always been the real moat</a></div>
+              <div class="article-summary">404 条评论深度讨论：AI 时代，领域专业知识而非技术才是真正的护城河。 💬 404 条评论深度讨论：AI 时代，领域专业知识而非技术才是真正的护城河。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Verge | AI grifters 在 TikTok 上创建虚假黑人推广 Shein</a></div>
+              <div class="article-summary">AI 生成内容在社交电商中的滥用愈演愈烈。 💬 AI 生成内容在社交电商中的滥用愈演愈烈。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">ChatGPT for Google Sheets 被曝存在数据泄露漏洞</a></div>
+              <div class="article-summary">HN 105 分：Prompt Armor 发现该插件可被利用窃取数据和进行钓鱼攻击。 💬 HN 105 分：Prompt Armor 发现该插件可被利用窃取数据和进行钓鱼攻击。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Speed of Prototyping in the Age of AI</a></div>
+              <div class="article-summary">深度讨论 AI 如何改变了原型设计的速度和方式。 💬 深度讨论 AI 如何改变了原型设计的速度和方式。</div>
+            </div>
+        <div class="section-header blue sec-break">💻 科技/互联网 12 条 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Nvidia N1X 笔记本处理器 Computex 前夜曝光</a></div>
+              <div class="article-summary">The Verge 报道：Nvidia、Microsoft、Arm 三方同时预热，Computex 主题演讲即将揭幕。。Nvidia 进军 PC CPU 市场的里程碑，Arm 架构笔记本竞争白热化。 💬 The Verge 报道：Nvidia、Microsoft、Arm 三方同时预热，Computex 主题演讲即将揭幕。 🔗 WHY: Nvidia 进军 PC CPU 市场的里程碑，Arm 架构笔记本竞争白热化。</div>
+              <span class="article-source">FT</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Cloudflare Turnstile 被曝要求 WebGL 指纹识别</a></div>
+              <div class="article-summary">Turnstile 验证码要求浏览器暴露 WebGL 能力用于指纹识别，引发大规模隐私争议。。&quot;反机器人&quot;工具本身变成了更侵入性的追踪工具。 💬 Turnstile 验证码要求浏览器暴露 WebGL 能力用于指纹识别，引发大规模隐私争议。 🔗 WHY: &quot;反机器人&quot;工具本身变成了更侵入性的追踪工具。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">TP-Link 首款 Wi-Fi 8 路由器 10 月发货</a></div>
+              <div class="article-summary">Archer 8 将率先上市，TP-Link 承诺比 Wi-Fi 7 更好的可靠性和更低的延迟。 💬 Archer 8 将率先上市，TP-Link 承诺比 Wi-Fi 7 更好的可靠性和更低的延迟。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Meta 推出 Instagram、Facebook、WhatsApp 付费订阅</a></div>
+              <div class="article-summary">含 AI 计划的高级订阅服务，社交平台正式进入&quot;订阅+广告&quot;双轨制。。社交媒体商业模式的范式转变，月费去广告的时代来临。 💬 含 AI 计划的高级订阅服务，社交平台正式进入&quot;订阅+广告&quot;双轨制。 🔗 WHY: 社交媒体商业模式的范式转变，月费去广告的时代来临。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Dav2d 解码器发布</a></div>
+              <div class="article-summary">dav1d 的继任者，下一代视频解码器。 💬 dav1d 的继任者，下一代视频解码器。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Website Specification</a></div>
+              <div class="article-summary">一份关于&quot;网站到底是什么&quot;的规范文档，181 条评论引发热议。 💬 一份关于&quot;网站到底是什么&quot;的规范文档，181 条评论引发热议。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Restartable Sequences（rseq）深入解析</a></div>
+              <div class="article-summary">Justine Tunney 撰写关于可重启序列的深入技术文章。 💬 Justine Tunney 撰写关于可重启序列的深入技术文章。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Backpressure is all you need</a></div>
+              <div class="article-summary">关于系统设计中背压机制重要性的深度技术文章。 💬 关于系统设计中背压机制重要性的深度技术文章。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Websites 可通过 SSD 活动时序追踪用户</a></div>
+              <div class="article-summary">Ars Technica &amp; FROST 论文：利用 OPFS-based SSD 时序进行浏览器指纹识别。 💬 Ars Technica &amp; FROST 论文：利用 OPFS-based SSD 时序进行浏览器指纹识别。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Streambed: Postgres → Iceberg on S3，支持 Postgres Wire 协议</a></div>
+              <div class="article-summary">新开源项目，实时流式传输 Postgres 数据到 Iceberg。 💬 新开源项目，实时流式传输 Postgres 数据到 Iceberg。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Chuwi Minibook X — 我们应得的上网本</a></div>
+              <div class="article-summary">一款让复古爱好者兴奋的迷你笔记本评测。 💬 一款让复古爱好者兴奋的迷你笔记本评测。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Microsoft 威胁对公开漏洞的安全研究员采取法律行动</a></div>
+              <div class="article-summary">The Verge：微软与一名公开披露零日漏洞的研究员发生法律纠纷。 💬 The Verge：微软与一名公开披露零日漏洞的研究员发生法律纠纷。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+        <div class="section-header red sec-break">💰 财经/市场 8 条 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">5 月 PMI 数据出炉，经济总体产出保持扩张</a></div>
+              <div class="article-summary">高技术制造业 PMI 连续 16 个月扩张，政策需继续支撑实体经济。。复苏基础仍需巩固，市场预期二季度政策可能进一步宽松。 💬 高技术制造业 PMI 连续 16 个月扩张，政策需继续支撑实体经济。 🔗 WHY: 复苏基础仍需巩固，市场预期二季度政策可能进一步宽松。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">A 股短线进入高波动震荡反复期</a></div>
+              <div class="article-summary">十大券商一致预期短线市场不确定性增加，建议配置适当再均衡。。外部环境复杂、内部复苏分化，A股短期面临多空博弈。 💬 十大券商一致预期短线市场不确定性增加，建议配置适当再均衡。 🔗 WHY: 外部环境复杂、内部复苏分化，A股短期面临多空博弈。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX IPO：金融虚无主义的终极形态</a></div>
+              <div class="article-summary">分析称史上最大规模 IPO 对 Elon Musk 极为有利，但对普通投资者风险极高。 💬 分析称史上最大规模 IPO 对 Elon Musk 极为有利，但对普通投资者风险极高。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX 获 40 亿美元金穹顶合同</a></div>
+              <div class="article-summary">国防合同进一步巩固 SpaceX 在航天领域的霸主地位。 💬 国防合同进一步巩固 SpaceX 在航天领域的霸主地位。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Accenture 收购 Ookla（Speedtest 背后公司）</a></div>
+              <div class="article-summary">咨询巨头吞并网络测速平台，强化网络智能 + AI 分析能力。 💬 咨询巨头吞并网络测速平台，强化网络智能 + AI 分析能力。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">CONSENSYS 推迟 IPO 至秋季</a></div>
+              <div class="article-summary">以太坊应用开发商观望市场窗口。 💬 以太坊应用开发商观望市场窗口。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">DeFi 监管新进展：全球框架加速推进</a></div>
+              <div class="article-summary">多国监管机构协调对加密货币和 DeFi 的监管框架。 💬 多国监管机构协调对加密货币和 DeFi 的监管框架。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">IGM 收购 Balatro 发行商 Playstack</a></div>
+              <div class="article-summary">Game Developer 报道：Fandom 母公司 IMC 收购热门独立游戏发行商。 💬 Game Developer 报道：Fandom 母公司 IMC 收购热门独立游戏发行商。</div>
+            </div>
+        <div class="section-header red sec-break">🏢 商业/创投 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Rockstar Games 开发者正式成立工会</a></div>
+              <div class="article-summary">继去年 30+ 人被裁后，来自爱丁堡、伦敦、利兹、林肯、邓迪等办公室的员工组建了 Rockstar Game Workers Union，准备将公司告上法庭。。GTA VI 开发团队的工会化是游戏行业劳资关系的重要风向标。 💬 继去年 30+ 人被裁后，来自爱丁堡、伦敦、利兹、林肯、邓迪等办公室的员工组建了 Rockstar Game Workers Union，准备将公司告上法庭。 🔗 WHY: GTA VI 开发团队的工会化是游戏行业劳资关系的重要风向标。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Meta 推出付费订阅服务</a></div>
+              <div class="article-summary">Instagram、Facebook、WhatsApp 全面推出订阅计划，含 AI 功能。 💬 Instagram、Facebook、WhatsApp 全面推出订阅计划，含 AI 功能。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">UMG 拒绝 Bill Ackman 550 亿欧元收购要约</a></div>
+              <div class="article-summary">环球音乐集团董事会一致认为 Ackman 报价低估了公司价值。 💬 环球音乐集团董事会一致认为 Ackman 报价低估了公司价值。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Playstack 被 Fandom 母公司 IMC 收购</a></div>
+              <div class="article-summary">Balatro 发行商的新东家。 💬 Balatro 发行商的新东家。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI 创业公司每小时付 $30 让真人录制做家务视频</a></div>
+              <div class="article-summary">The Verge 调查：机器人训练数据采集的&quot;非人化&quot;流程。 💬 The Verge 调查：机器人训练数据采集的&quot;非人化&quot;流程。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Ferrari Luce — 首款 EV 亮相</a></div>
+              <div class="article-summary">法拉利首款电动车引起设计界热议。 💬 法拉利首款电动车引起设计界热议。</div>
+            </div>
+        <div class="section-header red sec-break">🔐 安全/隐私/监管 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Cloudflare Turnstile 被曝 WebGL 指纹识别</a></div>
+              <div class="article-summary">新的 CAPTCHA 替代方案正利用 WebGL 能力进行用户追踪。。隐私保护的猫鼠游戏永无止境。 💬 新的 CAPTCHA 替代方案正利用 WebGL 能力进行用户追踪。 🔗 WHY: 隐私保护的猫鼠游戏永无止境。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">FROST：基于 SSD 时序的远程指纹识别</a></div>
+              <div class="article-summary">研究者发布白皮书，利用 OPFS 文件系统的时间差异进行远程设备指纹识别。 💬 研究者发布白皮书，利用 OPFS 文件系统的时间差异进行远程设备指纹识别。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">ChatGPT for Google Sheets 数据泄露漏洞</a></div>
+              <div class="article-summary">插件可被利用进行数据外泄和钓鱼攻击。 💬 插件可被利用进行数据外泄和钓鱼攻击。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Websites 可通过分析 SSD 活动追踪用户</a></div>
+              <div class="article-summary">Ars Technica 揭露新型浏览器指纹识别技术。 💬 Ars Technica 揭露新型浏览器指纹识别技术。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Microsoft 威胁起诉安全研究员</a></div>
+              <div class="article-summary">公司因研究员公开漏洞披露而采取法律行动威胁。 💬 公司因研究员公开漏洞披露而采取法律行动威胁。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">加州起诉 23andMe 基因数据泄露</a></div>
+              <div class="article-summary">690 万用户基因数据外泄后的法律追责持续发酵。 💬 690 万用户基因数据外泄后的法律追责持续发酵。</div>
+            </div>
+        <div class="section-header red sec-break">⚡ 开源/开发者 8 条 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Dav2d — 下一代视频解码器</a></div>
+              <div class="article-summary">dav1d 继任者，140 条评论热议新解码器性能。 💬 dav1d 继任者，140 条评论热议新解码器性能。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Website Specification</a></div>
+              <div class="article-summary">定义&quot;网站核心规范&quot;的文档，181 条评论辩论开放网络标准。 💬 定义&quot;网站核心规范&quot;的文档，181 条评论辩论开放网络标准。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Restartable Sequences 详解</a></div>
+              <div class="article-summary">Justine Tunney 撰写，深入理解 Linux 内核的 rseq 机制。 💬 Justine Tunney 撰写，深入理解 Linux 内核的 rseq 机制。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Zig ELF Linker 改进 Devlog</a></div>
+              <div class="article-summary">Zig 团队持续优化自研链接器，ELF 格式支持显著提升。 💬 Zig 团队持续优化自研链接器，ELF 格式支持显著提升。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">OpenBSD 团队发布 Openrsync</a></div>
+              <div class="article-summary">来自 OpenBSD 的安全优先 rsync 实现。 💬 来自 OpenBSD 的安全优先 rsync 实现。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Backpressure is all you need</a></div>
+              <div class="article-summary">84 条评论讨论系统设计中的背压模式。 💬 84 条评论讨论系统设计中的背压模式。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Streambed: Postgres → Iceberg on S3</a></div>
+              <div class="article-summary">支持 Postgres Wire 协议的数据流式传输新工具。 💬 支持 Postgres Wire 协议的数据流式传输新工具。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Linux Game Performance Soars After Windows APIs Land in Kernel</a></div>
+              <div class="article-summary">HN 587 分：Windows API 正在成为 Linux 内核特性，游戏性能飙升。 💬 HN 587 分：Windows API 正在成为 Linux 内核特性，游戏性能飙升。</div>
+              <span class="article-source">AP</span>
+            </div>
+        <div class="section-header red sec-break">🔬 科学/环境/健康 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">肌酸可减缓阿尔茨海默认知衰退 30%</a></div>
+              <div class="article-summary">新研究发现数百万健身者服用的肌酸补充剂可提高大脑能量水平，延缓阿尔茨海默早期认知衰退。。从健身补剂到脑健康神药？309 条评论深入讨论。 💬 新研究发现数百万健身者服用的肌酸补充剂可提高大脑能量水平，延缓阿尔茨海默早期认知衰退。 🔗 WHY: 从健身补剂到脑健康神药？309 条评论深入讨论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">首个 COVID 暴露后预防药物获批</a></div>
+              <div class="article-summary">Nature 报道：服药后可有效防止感染。 💬 Nature 报道：服药后可有效防止感染。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">睡眠与延缓衰老关联被证实</a></div>
+              <div class="article-summary">大规模研究锁定最佳睡眠时长与衰老速度的直接关联。 💬 大规模研究锁定最佳睡眠时长与衰老速度的直接关联。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI 可设计生物武器的警示</a></div>
+              <div class="article-summary">Nature 发文：AI 已能设计病毒、毒素等生物武器。 💬 Nature 发文：AI 已能设计病毒、毒素等生物武器。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">冰芯揭示地球气候最长连续记录</a></div>
+              <div class="article-summary">科学家从南极冰芯中提取史无前例的气候连续记录。 💬 科学家从南极冰芯中提取史无前例的气候连续记录。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">蚊子可以&quot;学会&quot;喜欢驱蚊剂 DEET</a></div>
+              <div class="article-summary">研究发现埃及伊蚊可通过条件反射将 DEET 从厌恶变为喜好。 💬 研究发现埃及伊蚊可通过条件反射将 DEET 从厌恶变为喜好。</div>
+            </div>
+        <div class="section-header red sec-break">🎮 文化/社会/娱乐 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Marcia Lucas，《星球大战》奥斯卡获奖剪辑师去世，享年 80 岁</a></div>
+              <div class="article-summary">1983 年奥斯卡最佳剪辑奖得主，曾剪辑《星球大战》《美国风情画》《出租车司机》等经典。。她塑造了现代电影剪辑的范式，对星战系列的视觉语言影响深远。 💬 1983 年奥斯卡最佳剪辑奖得主，曾剪辑《星球大战》《美国风情画》《出租车司机》等经典。 🔗 WHY: 她塑造了现代电影剪辑的范式，对星战系列的视觉语言影响深远。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">《Backrooms》电影首周末狂砍 $8100 万票房</a></div>
+              <div class="article-summary">网络恐怖神话改编电影票房惊人，超越同期《星球大战》新片表现。 💬 网络恐怖神话改编电影票房惊人，超越同期《星球大战》新片表现。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Rockstar Games 员工成立工会</a></div>
+              <div class="article-summary">GTA VI 开发者的劳资博弈进入新阶段。 💬 GTA VI 开发者的劳资博弈进入新阶段。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">James Bond 新游戏曝光 — 期待已久的 007 游戏终于来了</a></div>
+              <div class="article-summary">The Verge 报道新 007 游戏《First Light》，被称为&quot;我们一直在等的邦德游戏&quot;。 💬 The Verge 报道新 007 游戏《First Light》，被称为&quot;我们一直在等的邦德游戏&quot;。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">鞠萍姐姐退休了</a></div>
+              <div class="article-summary">央视少儿节目《大风车》《七巧板》主持人鞠萍正式退休，一代人的童年记忆。 💬 央视少儿节目《大风车》《七巧板》主持人鞠萍正式退休，一代人的童年记忆。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">1800 人花 2 个多月读完《尤利西斯》</a></div>
+              <div class="article-summary">澎湃新闻报道：中国读者集体挑战&quot;阅读鄙视链顶端&quot;的乔伊斯经典。 💬 澎湃新闻报道：中国读者集体挑战&quot;阅读鄙视链顶端&quot;的乔伊斯经典。</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

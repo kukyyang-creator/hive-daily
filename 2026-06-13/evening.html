@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晚报 · 2026年06月13日</title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇30条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="evening_full.mp3?v=20260613-1781352982" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span>2026年06月13日 · 晚报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span>2026年06月13日 · 晚报</span>
+        <span class="weather-widget">🌤️ 厦门 26°C</span>
+        <span>第20260613期</span>
+        <span style="color:#c9a96e;font-weight:600">⚽ 世界杯已开幕!</span>
+      </div>
+      <div class="masthead-title">⚽ 蜂巢日报 ⚽</div>
+      <div class="masthead-subtitle">世界杯特刊 · ⚽ 世界杯特辑 · 全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晚报</span>
+      <span class="dot"></span>
+      <span>2026年06月13日</span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">SpaceX上市首日涨19%，马斯克登顶人类首位万亿富豪</a></h1>
+          <p class="headline-deck">SpaceX 6月12日纳斯达克上市，募资600-750亿美元，估值约1.77万亿美元，创史上最大IPO纪录。首日大涨19%，马斯克个人净资产突破1万亿美元，成为人类首位万亿富豪。星链全球用户突破1亿，Starship火星计划融资到位。</p>
+          <p class="headline-meta">晚报 · 头条 · 2026年06月13日</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">🔥 今日复盘 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">SpaceX上市首日涨19%，马斯克登顶人类首位万亿富豪</a></div>
+              <div class="article-summary">SpaceX 6月12日纳斯达克上市，募资600-750亿美元，估值约1.77万亿美元，创史上最大IPO纪录。首日大涨19%，马斯克个人净资产突破1万亿美元，成为人类首位万亿富豪。星链全球用户突破1亿，Starship火星计划融资到位。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">2026世界杯第三比赛日：巴西vs摩洛哥焦点战</a></div>
+              <div class="article-summary">美加墨世界杯进入第三天。巴西vs摩洛哥在纽约新泽西体育场上演焦点对决；同日还有卡塔尔vs瑞士、海地vs苏格兰、澳大利亚vs土耳其等多场小组赛。美国队首战告捷引爆主场。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">华为HDC 2026：鸿蒙OS 7发布，端侧盘古大模型</a></div>
+              <div class="article-summary">华为开发者大会进入第二天，鸿蒙OS 7完成底层重构，端侧原生搭载盘古大模型，分布式软总线跨设备延迟降至10ms以内，鸿蒙智能座舱、AI音箱及PC系统同步亮相。</div>
+            </div>
+        <div class="section-header red sec-break">🌍 国际政治/地缘 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">UAE或释放数十亿美元伊朗资产，以换取霍尔木兹海峡通航</a></div>
+              <div class="article-summary">阿联酋可能在霍尔木兹海峡通航安全保障谈判框架下，释放冻结的数十亿美元伊朗资产。此前伊朗、美以冲突升级，杰贝阿里港遭袭后，各方加紧谈判。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">俄乌战争第1571天：乌克兰加强无人机打击，普京回应</a></div>
+              <div class="article-summary">俄乌冲突持续，乌克兰加大无人机打击力度，普京回应称乌克兰无人机袭击增加。前线士兵薪酬合同修订中。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">印度一周内第三次召见美国外交官，因载印度船员船只遭袭</a></div>
+              <div class="article-summary">印度在四天内第三度召见美国外交官。一艘载有印度船员的商业船只在相关海域遭遇攻击，印度外交部强硬表态。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">北约拟邀海湾四国参加峰会，伊朗战事考验跨大西洋联盟</a></div>
+              <div class="article-summary">大西洋两岸裂痕加深，北约计划邀请海湾四国参加下一届峰会。伊朗局势持续紧张。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">瑞典放弃将刑责年龄降至13岁计划，改为14岁</a></div>
+              <div class="article-summary">瑞典政府调整青少年刑事司法政策，放弃将刑事责任年龄降至13岁的计划，改为14岁。</div>
+            </div>
+        <div class="section-header red sec-break">🇨🇳 中国/亚太 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">湖南华容洞庭湖堤防发生溃口，水利部启动洪水防御应急响应</a></div>
+              <div class="article-summary">受持续强降雨影响，湖南华容县洞庭湖一线堤防发生溃口。水利部对湖南等7省份启动洪水防御Ⅳ级应急响应。目前抢险救援正在进行中。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">上海大学通报论文数据存疑问题，学术不端调查结果公布</a></div>
+              <div class="article-summary">上海大学公布学术不端调查结果，对论文数据存疑的研究人员进行处理。此事此前引发广泛关注。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">国内油价预计下调，国际油价上涨不影响本轮下调预期</a></div>
+              <div class="article-summary">尽管国际油价上涨，国内成品油价格本轮下调预期不受影响。机构预计每吨下调幅度约100元。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">15岁中国网球选手夺得法网女单青少年亚军</a></div>
+              <div class="article-summary">一位15岁的中国网球选手在法网青少年女单比赛中获得亚军，创下个人最佳战绩。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">《金融信息服务数据分类分级指南》印发，数据合规提速</a></div>
+              <div class="article-summary">国家相关部门印发《金融信息服务数据分类分级指南》，推动金融数据合规管理体系建设。</div>
+            </div>
+        <div class="section-header blue sec-break">🤖 AI  模型 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Anthropic CEO发表AI安全长文，Fable</a></div>
+              <div class="article-summary">5系统提示词遭泄露 Anthropic CEO Dario Amodei呼吁将前沿AI监管对标航空业FAA标准。同日，Anthropic最新Fable-5模型的约12万字符系统提示词被公开泄露，引发安全讨论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">苹果WWDC：Siri获真正对话能力，Google Gemini赋能</a></div>
+              <div class="article-summary">苹果WWDC最大更新：Siri终于获得真正的对话式AI能力。据披露，Siri背后由Google Gemini大模型驱动，标志苹果正式拥抱外部AI生态。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Visa+OpenAI推进Agentic Commerce，AI智能体支付基础设施建设</a></div>
+              <div class="article-summary">Visa与OpenAI合作构建AI智能体安全支付基础设施，包括Token化凭证和用户控制机制。AI自主交易时代加速到来。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Google AI Plus订阅降至$4.99/月，AI订阅价格战开打</a></div>
+              <div class="article-summary">Google将AI Plus订阅价格降至每月4.99美元，打响AI订阅价格战第一枪。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Databricks传估值$1750亿，营收已达$54亿年化</a></div>
+              <div class="article-summary">IPO在即的Databricks据报以1750亿美元估值寻求新融资，年化营收达54亿美元，AI数据基础设施赛道持续火热。</div>
+            </div>
+        <div class="section-header blue sec-break">💻 科技/互联网 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Anhui机器人产业链升级，人形机器人量产提速</a></div>
+              <div class="article-summary">安徽省机器人产业加速发展，人形机器人量产进程加快，多款工业机器人已在汽车制造、物流仓储等领域落地应用。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">日产CEO：照着中国学，借鉴AI加速研发</a></div>
+              <div class="article-summary">日产汽车CEO表示将积极学习中国汽车企业的AI研发模式，加速智能化转型。中国在智能驾驶和AI领域的领先地位引起全球车企关注。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">茅台总经理：要长红不做网红，谨慎品牌联营</a></div>
+              <div class="article-summary">茅台总经理公开表示企业追求&quot;长红&quot;而非&quot;网红&quot;，在品牌联营方面保持谨慎，维护高端白酒品牌价值。</div>
+            </div>
+        <div class="section-header red sec-break">💰 财经/市场 · 2篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">今年以来20家A股公司退市或锁定退市，退市路径多元化</a></div>
+              <div class="article-summary">A股市场退市节奏加快，今年以来已有20家公司退市或锁定退市。退市路径涵盖财务类、交易类、规范类等多种方式。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">SpaceX上市带动太空经济板块集体走高</a></div>
+              <div class="article-summary">SpaceX成功上市带动整个太空经济板块上涨。市场对商业航天的信心大增，多家太空初创公司估值上升。</div>
+            </div>
+        <div class="section-header red sec-break">🔐 安全/隐私/监管 · 2篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">㉑ Anthropic Fable</a></div>
+              <div class="article-summary">5提示词泄露引发AI安全讨论 Anthropic最新模型的系统提示词泄露事件引发行业对AI模型安全性的再思考。专家建议加强提示词防护和模型安全测试。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">㉒ 苹果WWDC推出Kill Switch防盗技术</a></div>
+              <div class="article-summary">苹果在WWDC上推出&quot;Kill Switch&quot;安全技术，设备一旦标记为失窃可远程彻底锁死，无法刷机或重新激活，解决长期以来手机防盗难题。</div>
+            </div>
+        <div class="section-header red sec-break">⚡ 开源/开发者 · 2篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">㉓ GitHub Trending：多模态AI框架与Rust工具热度高涨</a></div>
+              <div class="article-summary">今日GitHub Trending上，多模态AI框架和Rust开发者工具持续霸榜。AI Agent开发框架的关注度保持上升趋势。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">㉔ 美国AI公司伦敦扩招，人才争夺白热化</a></div>
+              <div class="article-summary">Anthropic、OpenAI等多家美国AI公司在伦敦大举扩张，抢占前沿AI人才。战略分化明显：OpenAI押注企业市场，Apple和Google走消费者AI路线。</div>
+            </div>
+        <div class="section-header red sec-break">🎮 世界杯/体育/文化 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">㉕ 2026世界杯Day 3：巴西vs摩洛哥引爆纽约</a></div>
+              <div class="article-summary">世界杯第三日四场比赛：卡塔尔vs瑞士（旧金山）、巴西vs摩洛哥（纽约）、海地vs苏格兰（波士顿）、澳大利亚vs土耳其（温哥华）。巴西vs摩洛哥为今日焦点战。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">㉖ C罗晒葡萄牙队启程照，2026世界杯征程开启</a></div>
+              <div class="article-summary">C罗在社交媒体晒出葡萄牙国家队启程照，世界杯征程正式开启，引发球迷热议。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">㉗ 《歌手2026》周兴哲遭淘汰</a></div>
+              <div class="article-summary">热门音乐竞演节目《歌手2026》本周淘汰周兴哲，斯纳吉同遭出局，节目竞争进入白热化阶段。 &gt; 🌆 **本日小结：** 周六全球仍大事不断——SpaceX创造历史、世界杯激战正酣、鸿蒙OS 7发布、洞庭湖汛情紧急。明天周日，蜂巢日报晨报见。 *蜂巢日报 · 晚间版 · 2026-06-13 · 全自动生成* *📰 [https://hivepower.cn/newspaper/](https://hivepower.cn/newspaper/)*</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晨报 · 2026年06月02日</title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇71条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="full.mp3?v=20260602-1780364885" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span>2026年06月02日 · 晨报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span>2026年06月02日 · 晨报</span>
+        <span class="weather-widget">🌤️ 厦门 26°C</span>
+        <span>第20260602期</span>
+      </div>
+      <div class="masthead-title">蜂巢日报</div>
+      <div class="masthead-subtitle">全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晨报</span>
+      <span class="dot"></span>
+      <span>2026年06月02日</span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">Nvidia Computex 2026 主题演讲：RTX Spark + Vera CPU 双重磅</a></h1>
+          <p class="headline-deck">老黄发布号称&quot;史上最高效 PC 芯片&quot;RTX Spark（N1/N1X），同时还推出第二代服务器 CPU Vera，称&quot;CPU for Agents&quot;是下一个主要增长引擎</p>
+          <p class="headline-meta">晨报 · 头条 · 2026年06月02日</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">🔥 今日聚焦 TOP 10 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Nvidia Computex 2026 主题演讲：RTX Spark + Vera CPU 双重磅</a></div>
+              <div class="article-summary">老黄发布号称&quot;史上最高效 PC 芯片&quot;RTX Spark（N1/N1X），同时还推出第二代服务器 CPU Vera，称&quot;CPU for Agents&quot;是下一个主要增长引擎</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic 秘密提交 S-1 上市申请</a></div>
+              <div class="article-summary">HN 450 分：Anthropic 已向 SEC 提交上市申请草稿，AI 三巨头（OpenAI、Anthropic、SpaceX）争相登陆公开市场</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Alphabet 宣布 800 亿美元股权融资扩建 AI 基础设施</a></div>
+              <div class="article-summary">Google 母公司启动史上最大股权融资，全部投入 AI 算力和数据中心</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Red Hat 云服务发现恶意 npm 包</a></div>
+              <div class="article-summary">HN 728 分最高热帖：Red Hat Cloud Services 多个 JavaScript 客户端库被植入恶意 npm 包，引发供应链安全担忧</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Microsoft Surface Laptop Ultra 发布，搭载 Nvidia RTX Spark</a></div>
+              <div class="article-summary">微软首款 Nvidia 旗舰本，MacBook Pro 最强竞争对手，秋季上市</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">FTC 调查微软反垄断，25 年后再次坐上&quot;热椅&quot;</a></div>
+              <div class="article-summary">The Verge 独家报道：FTC 对微软展开新反垄断调查，聚焦云和 AI 领域</div>
+              <span class="article-source">FT</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Pirate Bay 被突袭 20 年后依然坚挺</a></div>
+              <div class="article-summary">HN 511 分：全球最著名 BT 网站经历了 20 年风雨，依然在线运行</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Strava 封堵 API，指责 AI 应用和爬虫滥用数据</a></div>
+              <div class="article-summary">开发者必须每月 11.99 美元订阅才能访问 Strava 数据</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Instagram 出现最搞笑&quot;漏洞&quot;：账户接管只需小把戏</a></div>
+              <div class="article-summary">HN 1323 分当日最高：安全研究员发现 Instagram 账户不安全问题</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic、SpaceX、OpenAI 能否被股市消化？</a></div>
+              <div class="article-summary">Economist 深度分析：三家万亿级 AI 公司同时筹备上市，市场能否接住</div>
+            </div>
+        <div class="section-header red sec-break">🌍 国际政治/地缘 5 条 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">FTC 对微软展开新一轮反垄断调查</a></div>
+              <div class="article-summary">The Verge 独家报道，FTC 时隔 25 年再次瞄准微软，聚焦云计算和 AI 垄断问题。。微软在云和 AI 领域的市场地位日益增强，监管机构开始重新审视。 💬 The Verge 独家报道，FTC 时隔 25 年再次瞄准微软，聚焦云计算和 AI 垄断问题。 🔗 WHY: 微软在云和 AI 领域的市场地位日益增强，监管机构开始重新审视。</div>
+              <span class="article-source">FT</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Instagram 账户安全漏洞引发广泛讨论</a></div>
+              <div class="article-summary">HN 1323 分最高热帖：安全研究员演示了 Instagram 账户接管的最简单方法。。社交媒体账户安全问题持续威胁数百万用户隐私。 💬 HN 1323 分最高热帖：安全研究员演示了 Instagram 账户接管的最简单方法。 🔗 WHY: 社交媒体账户安全问题持续威胁数百万用户隐私。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">社交媒体年龄验证：自由互联网终结的开始？</a></div>
+              <div class="article-summary">Mullvad 博客文章警告：多国推进的社交媒体年龄验证可能严重威胁互联网自由。。隐私与儿童保护之间的平衡越来越敏感。 💬 Mullvad 博客文章警告：多国推进的社交媒体年龄验证可能严重威胁互联网自由。 🔗 WHY: 隐私与儿童保护之间的平衡越来越敏感。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">加州起诉 23andMe 基因数据泄露</a></div>
+              <div class="article-summary">总检察长指控 Chrome Holding 未能保护 690 万用户的基因数据安全。 💬 总检察长指控 Chrome Holding 未能保护 690 万用户的基因数据安全。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">日本首家 Google Store 将于夏季在东京表参道开业</a></div>
+              <div class="article-summary">这是 Google 首家美国境外直营店，提供 Pixel 设备、AI 体验和现场维修服务。 💬 这是 Google 首家美国境外直营店，提供 Pixel 设备、AI 体验和现场维修服务。</div>
+            </div>
+        <div class="section-header red sec-break">🇨🇳 中国/亚太 4 条 · 4篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">华为参加 Computex 2026，展示 AI 算力解决方案</a></div>
+              <div class="article-summary">华为在台北 Computex 展示最新昇腾 AI 计算解决方案，与 Nvidia 同台竞技。 💬 华为在台北 Computex 展示最新昇腾 AI 计算解决方案，与 Nvidia 同台竞技。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">中国 AI 初创企业融资持续活跃</a></div>
+              <div class="article-summary">多家中国 AI 初创公司在第二季度完成新一轮融资，聚焦大模型和行业应用。 💬 多家中国 AI 初创公司在第二季度完成新一轮融资，聚焦大模型和行业应用。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">日本首家 Google Store 亮相东京</a></div>
+              <div class="article-summary">Google 将在东京表参道开设首家海外直营店，标志对亚太市场的重视。 💬 Google 将在东京表参道开设首家海外直营店，标志对亚太市场的重视。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">亚洲股市开盘：市场关注美联储政策和关税动向</a></div>
+              <div class="article-summary">亚太股市开盘波动，投资者关注主要经济体贸易政策和流动性变化。 💬 亚太股市开盘波动，投资者关注主要经济体贸易政策和流动性变化。</div>
+            </div>
+        <div class="section-header blue sec-break">🤖 AI  模型 12 条 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Anthropic 秘密提交 S-1 上市申请</a></div>
+              <div class="article-summary">HN 450 分：Anthropic 已向 SEC 秘密提交 IPO 上市申请，估值预计超千亿美元。。Anthropic 是 Claude 模型的开发者，其上市将是 AI 行业里程碑事件。 💬 HN 450 分：Anthropic 已向 SEC 秘密提交 IPO 上市申请，估值预计超千亿美元。 🔗 WHY: Anthropic 是 Claude 模型的开发者，其上市将是 AI 行业里程碑事件。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">OpenAI Codex 和前沿模型登陆 AWS</a></div>
+              <div class="article-summary">HN 121 分：OpenAI 正式将其旗舰模型和 Codex 开发平台上架 AWS Marketplace。。AI 与云基础设施深度整合，企业和开发者通过 AWS 即可直接调用。 💬 HN 121 分：OpenAI 正式将其旗舰模型和 Codex 开发平台上架 AWS Marketplace。 🔗 WHY: AI 与云基础设施深度整合，企业和开发者通过 AWS 即可直接调用。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic、SpaceX、OpenAI 三家公司能否被股市消化？</a></div>
+              <div class="article-summary">Economist 深度分析：三家万亿级公司同时筹备上市，资本市场面临空前压力。 💬 Economist 深度分析：三家万亿级公司同时筹备上市，资本市场面临空前压力。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Alphabet 宣布 800 亿美元股权融资扩建 AI 基础设施</a></div>
+              <div class="article-summary">HN 107 分：Google 母公司启动史上最大股权融资，全部投入 AI 算力和数据中心。。AI 军备竞赛持续升温，科技巨头不惜大规模融资以保持领先。 💬 HN 107 分：Google 母公司启动史上最大股权融资，全部投入 AI 算力和数据中心。 🔗 WHY: AI 军备竞赛持续升温，科技巨头不惜大规模融资以保持领先。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Nvidia Vera CPU：号称&quot;为 Agent 而生&quot;</a></div>
+              <div class="article-summary">Nvidia 发布第二代服务器 CPU Vera，老黄称&quot;CPU for Agents&quot;将成为新增长引擎。。标志着 AI 智能体对 CPU 算力的巨大需求正在重塑芯片设计。 💬 Nvidia 发布第二代服务器 CPU Vera，老黄称&quot;CPU for Agents&quot;将成为新增长引擎。 🔗 WHY: 标志着 AI 智能体对 CPU 算力的巨大需求正在重塑芯片设计。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI 对音乐产业的冲击：格莱美如何应对？</a></div>
+              <div class="article-summary">The Verge 深度报道：AI 生成的音乐作品越来越多，格莱美面临评选标准的重大挑战。 💬 The Verge 深度报道：AI 生成的音乐作品越来越多，格莱美面临评选标准的重大挑战。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI 公司出钱请你做家务：机器人训练数据采集</a></div>
+              <div class="article-summary">The Verge：科技公司正在招募人员拍摄日常家务，作为家用机器人训练数据。 💬 The Verge：科技公司正在招募人员拍摄日常家务，作为家用机器人训练数据。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Expanse (YC P26): 解锁闲置 GPU 算力</a></div>
+              <div class="article-summary">HN 69 分：YC 最新一期项目，致力于盘活闲置 GPU 计算资源。 💬 HN 69 分：YC 最新一期项目，致力于盘活闲置 GPU 计算资源。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Meta 推进 AI 账号&quot;不可屏蔽&quot;策略</a></div>
+              <div class="article-summary">Meta 推出了完全&quot;私密&quot;加密聊天功能，但同步禁止用户在 Threads 上屏蔽其 AI 账号。 💬 Meta 推出了完全&quot;私密&quot;加密聊天功能，但同步禁止用户在 Threads 上屏蔽其 AI 账号。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Adobe 为 Nvidia RTX Spark 优化创意套件</a></div>
+              <div class="article-summary">Premiere 获得全新视频管线，Photoshop 过渡到 100% GPU 加速处理。 💬 Premiere 获得全新视频管线，Photoshop 过渡到 100% GPU 加速处理。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI Agent 能做什么？Stanford CS336 课程教你从零构建 LLM</a></div>
+              <div class="article-summary">HN 358 分：Stanford 开放课程 CS336 从零开始教大语言模型构建，附 AI 代理使用指南。 💬 HN 358 分：Stanford 开放课程 CS336 从零开始教大语言模型构建，附 AI 代理使用指南。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AI 智能体正在改变软件开发方式</a></div>
+              <div class="article-summary">HN 热帖讨论：AI 代理对软件工程师职业未来的深远影响。 💬 HN 热帖讨论：AI 代理对软件工程师职业未来的深远影响。</div>
+            </div>
+        <div class="section-header blue sec-break">💻 科技/互联网 10 条 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Nvidia RTX Spark N1/N1X 芯片发布</a></div>
+              <div class="article-summary">The Verge：Nvidia 正式进入消费级 PC 芯片市场，号称&quot;史上最高效 PC 芯片&quot;。30+ 款笔记本和 10+ 款台式机已在开发。 💬 The Verge：Nvidia 正式进入消费级 PC 芯片市场，号称&quot;史上最高效 PC 芯片&quot;。30+ 款笔记本和 10+ 款台式机已在开发。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Microsoft Surface Laptop Ultra 搭载 Nvidia RTX Spark</a></div>
+              <div class="article-summary">The Verge：微软推出全新旗舰 Surface，配备 Nvidia Spark 芯片，剑指 MacBook Pro。 💬 The Verge：微软推出全新旗舰 Surface，配备 Nvidia Spark 芯片，剑指 MacBook Pro。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">AMD Computex: AM5 支持到 2029，同时重新发布老款芯片</a></div>
+              <div class="article-summary">AMD 承诺 AM5 插槽兼容性至少到 2029 年，并重新推出 5800X3D 等经典芯片。 💬 AMD 承诺 AM5 插槽兼容性至少到 2029 年，并重新推出 5800X3D 等经典芯片。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Asus 发布 OLED Xbox Ally X20 掌机</a></div>
+              <div class="article-summary">The Verge：Asus 在 Computex 展示了配备 OLED 屏幕的 Xbox Ally X20，但仅限特别版套装。 💬 The Verge：Asus 在 Computex 展示了配备 OLED 屏幕的 Xbox Ally X20，但仅限特别版套装。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Linux 游戏性能因 Windows API 入内核而飙升</a></div>
+              <div class="article-summary">HN 热帖：Windows API 正在成为 Linux 内核特性，游戏兼容性大幅提升。 💬 HN 热帖：Windows API 正在成为 Linux 内核特性，游戏兼容性大幅提升。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">微软 Surface Laptop Ultra 成最强 MacBook Pro 竞争对手</a></div>
+              <div class="article-summary">多个品牌推出基于 Nvidia RTX Spark 的旗舰笔记本，新一代 Windows 笔记本值得期待。 💬 多个品牌推出基于 Nvidia RTX Spark 的旗舰笔记本，新一代 Windows 笔记本值得期待。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Google 日本首家直营店开业</a></div>
+              <div class="article-summary">东京表参道 Google Store 将于夏季开业，提供 Pixel 产品线和 AI 体验。 💬 东京表参道 Google Store 将于夏季开业，提供 Pixel 产品线和 AI 体验。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">索尼 A7R VI 传闻：6680 万像素 + 8K 视频</a></div>
+              <div class="article-summary">传说中的索尼旗舰无反相机将配备全堆叠传感器。 💬 传说中的索尼旗舰无反相机将配备全堆叠传感器。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Strava 限制 API 访问，指责 AI 爬虫滥用</a></div>
+              <div class="article-summary">The Verge：开发者每月需支付 11.99 美元订阅才能使用 Strava 数据构建应用。 💬 The Verge：开发者每月需支付 11.99 美元订阅才能使用 Strava 数据构建应用。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">GrapheneOS 语音服务 v2 发布</a></div>
+              <div class="article-summary">HN 97 分：隐私安全的 GrapheneOS 系统发布新版语音服务，无需 Google 服务。 💬 HN 97 分：隐私安全的 GrapheneOS 系统发布新版语音服务，无需 Google 服务。</div>
+              <span class="article-source">AP</span>
+            </div>
+        <div class="section-header red sec-break">💰 财经/市场 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Alphabet 800 亿美元 AI 基础设施融资</a></div>
+              <div class="article-summary">史上最大科技公司股权融资之一，全部用于 AI 算力和数据中心扩张。 💬 史上最大科技公司股权融资之一，全部用于 AI 算力和数据中心扩张。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Anthropic 秘密提交 IPO 申请</a></div>
+              <div class="article-summary">AI 大模型公司 Anthropic 正式启动上市流程，与 OpenAI、SpaceX 争抢资本窗口。 💬 AI 大模型公司 Anthropic 正式启动上市流程，与 OpenAI、SpaceX 争抢资本窗口。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Economist: 万亿级 AI 公司能否被市场消化？</a></div>
+              <div class="article-summary">深度分析 Anthropic、SpaceX、OpenAI 三家公司同时筹备 IPO 的市场影响。 💬 深度分析 Anthropic、SpaceX、OpenAI 三家公司同时筹备 IPO 的市场影响。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Can the stockmarket swallow Anthropic, SpaceX and OpenAI?</a></div>
+              <div class="article-summary">这三家 AI/太空巨头的估值总和可达数万亿美元，公开市场承受能力受质疑。 💬 这三家 AI/太空巨头的估值总和可达数万亿美元，公开市场承受能力受质疑。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">比特币市场波动，加密板块关注监管动向</a></div>
+              <div class="article-summary">全球加密货币市场持续波动，投资者关注主要经济体的监管政策走向。 💬 全球加密货币市场持续波动，投资者关注主要经济体的监管政策走向。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Consensys 推迟 IPO 至秋季</a></div>
+              <div class="article-summary">以太坊开发工具提供商观望市场窗口，等待更有利的上市时机。 💬 以太坊开发工具提供商观望市场窗口，等待更有利的上市时机。</div>
+            </div>
+        <div class="section-header red sec-break">🏢 商业/创投 5 条 · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Expanse (YC P26): 盘活闲置 GPU 计算资源</a></div>
+              <div class="article-summary">最新 YC 项目旨在解决 GPU 算力资源浪费问题，与蜂巢算力理念高度契合。 💬 最新 YC 项目旨在解决 GPU 算力资源浪费问题，与蜂巢算力理念高度契合。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">企业 AI 应用需求爆发，全球科技公司加大投入</a></div>
+              <div class="article-summary">从 Salesforce 到 SAP，企业级 AI 产品需求激增，推动新一轮企业软件升级周期。 💬 从 Salesforce 到 SAP，企业级 AI 产品需求激增，推动新一轮企业软件升级周期。</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Nvidia 称&quot;CPU for Agents&quot;将是下一个增长引擎</a></div>
+              <div class="article-summary">Nvidia 战略重心从纯 GPU 扩展到 CPU 领域，布局 AI 智能体基础设施。 💬 Nvidia 战略重心从纯 GPU 扩展到 CPU 领域，布局 AI 智能体基础设施。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">GTA VI 开发商 Rockstar Games 员工成立工会</a></div>
+              <div class="article-summary">在裁员风波后，Rockstar 员工正式成立工会，准备采取法律行动。 💬 在裁员风波后，Rockstar 员工正式成立工会，准备采取法律行动。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Spotify 向免费用户开放儿童账户</a></div>
+              <div class="article-summary">支持家长控制功能，先在阿根廷、哥伦比亚等市场试水。 💬 支持家长控制功能，先在阿根廷、哥伦比亚等市场试水。</div>
+            </div>
+        <div class="section-header red sec-break">🔐 安全/隐私/监管 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Red Hat 云服务发现恶意 npm 包</a></div>
+              <div class="article-summary">HN 728 分当日最高：Red Hat Cloud Services 多个 JavaScript 客户端库被植入恶意 npm 包，引发供应链安全警报。 💬 HN 728 分当日最高：Red Hat Cloud Services 多个 JavaScript 客户端库被植入恶意 npm 包，引发供应链安全警报。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Instagram 账户安全漏洞被公开</a></div>
+              <div class="article-summary">HN 1323 分：安全研究员发现并公开了 Instagram 账户接管漏洞。 💬 HN 1323 分：安全研究员发现并公开了 Instagram 账户接管漏洞。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">社交媒体年龄验证引发隐私担忧</a></div>
+              <div class="article-summary">Mullvad：多国推进的年龄验证政策可能成为自由互联网终结的开端。 💬 Mullvad：多国推进的年龄验证政策可能成为自由互联网终结的开端。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">FTC 启动微软反垄断调查</a></div>
+              <div class="article-summary">The Verge 独家：25 年后 FTC 再次将微软置于反垄断焦点。 💬 The Verge 独家：25 年后 FTC 再次将微软置于反垄断焦点。</div>
+              <span class="article-source">FT</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">BitLocker 安全漏洞引关注</a></div>
+              <div class="article-summary">此前报道的 BitLocker YellowKey 零日漏洞持续引发安全社区讨论。 💬 此前报道的 BitLocker YellowKey 零日漏洞持续引发安全社区讨论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">加州总检察长对 23andMe 基因数据泄露提起诉讼</a></div>
+              <div class="article-summary">690 万用户基因数据泄露，遗传隐私数据泄露无法&quot;重置密码&quot;。 💬 690 万用户基因数据泄露，遗传隐私数据泄露无法&quot;重置密码&quot;。</div>
+            </div>
+        <div class="section-header red sec-break">⚡ 开源/开发者 6 条 · 6篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Stanford CS336: 从零构建大语言模型</a></div>
+              <div class="article-summary">HN 358 分：Stanford 开放课程，包含 AI 代理使用指南，开源社区高度评价。 💬 HN 358 分：Stanford 开放课程，包含 AI 代理使用指南，开源社区高度评价。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">CS336 CLAUDE.md: AI Agent 开发指南被广泛讨论</a></div>
+              <div class="article-summary">HN 317 分：Stanford 课程中的 AI Agent 使用规范引发开发社区热议。 💬 HN 317 分：Stanford 课程中的 AI Agent 使用规范引发开发社区热议。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Should you normalize RGB by 255 or 256?</a></div>
+              <div class="article-summary">HN 189 分：图像处理的基础问题引发大量技术讨论。 💬 HN 189 分：图像处理的基础问题引发大量技术讨论。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">离开 GitHub 运动：迁移到 Forgejo</a></div>
+              <div class="article-summary">开发社区对 GitHub 不满持续累积，开源替代平台 Forgejo 受到关注。 💬 开发社区对 GitHub 不满持续累积，开源替代平台 Forgejo 受到关注。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">GrapheneOS Speech Services v2 发布</a></div>
+              <div class="article-summary">隐私保护移动操作系统发布新版语音服务，无需依赖 Google。 💬 隐私保护移动操作系统发布新版语音服务，无需依赖 Google。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Flipper Zero Zig 模板发布</a></div>
+              <div class="article-summary">HN 128 分：Flipper Zero 黑客工具的新开发模板，基于 Zig 语言。 💬 HN 128 分：Flipper Zero 黑客工具的新开发模板，基于 Zig 语言。</div>
+            </div>
+        <div class="section-header red sec-break">🔬 科学/环境/健康 3 条 · 3篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Quanta: 地球化学过程可能被误认为生命迹象</a></div>
+              <div class="article-summary">HN 191 分：新研究发现一些看似生物化学的过程可能只是地质学自然特征。 💬 HN 191 分：新研究发现一些看似生物化学的过程可能只是地质学自然特征。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">New way to build chips: 堆叠硅片延续摩尔定律</a></div>
+              <div class="article-summary">UIUC 研究人员展示了一种通过顺序堆叠硅片来延续摩尔定律的新方法。 💬 UIUC 研究人员展示了一种通过顺序堆叠硅片来延续摩尔定律的新方法。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">睡眠与衰老的关系：大规模研究锁定最佳时长</a></div>
+              <div class="article-summary">最新研究确认睡眠时长与衰老速度之间的直接关联。 💬 最新研究确认睡眠时长与衰老速度之间的直接关联。</div>
+            </div>
+        <div class="section-header red sec-break">🎮 文化/社会/娱乐 4 条 · 4篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Pokémon TCG 30 周年纪念版卡牌发布</a></div>
+              <div class="article-summary">The Verge：宝可梦公司发布 30 周年纪念卡牌套装，内含稀有卡牌复古重印版，9 月 16 日发售。 💬 The Verge：宝可梦公司发布 30 周年纪念卡牌套装，内含稀有卡牌复古重印版，9 月 16 日发售。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Xbox 和 PlayStation 在 Summer Game Fest 面临关键考验</a></div>
+              <div class="article-summary">The Verge 分析：游戏行业动荡中，两大主机厂商需要证明自己的实力。 💬 The Verge 分析：游戏行业动荡中，两大主机厂商需要证明自己的实力。</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">The Pirate Bay 网站被突袭 20 周年</a></div>
+              <div class="article-summary">HN 511 分：全球最著名的 BT 网站在 2006 年警方突袭后 20 年依然坚挺。 💬 HN 511 分：全球最著名的 BT 网站在 2006 年警方突袭后 20 年依然坚挺。</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Nintendo Switch 2 更多游戏即将公布</a></div>
+              <div class="article-summary">任天堂表示 2026 年游戏阵容将逐步揭晓，玩家期待值拉满。 💬 任天堂表示 2026 年游戏阵容将逐步揭晓，玩家期待值拉满。</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

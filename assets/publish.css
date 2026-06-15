@@ -1,0 +1,253 @@
+/* ============================================
+   蜂巢日报 · 发布中心样式 v1.0
+   各平台一键发布面板
+   ============================================ */
+
+/* ===== 发布中心总面板 ===== */
+.publish-bar {
+  font-family: var(--font-sans);
+  max-width: var(--max-width);
+  margin: 0 auto 10px;
+  background: var(--paper-bg);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.publish-bar-header {
+  background: var(--ink);
+  color: var(--paper-bg);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.publish-bar-header .publish-status {
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.publish-bar-body {
+  padding: 12px 16px;
+}
+
+.publish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.publish-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--paper-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+  user-select: none;
+}
+
+.publish-btn .btn-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.publish-btn .btn-label {
+  font-weight: 500;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.publish-btn .btn-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-red);
+  color: white;
+  font-size: 0.55rem;
+  padding: 1px 5px;
+  border-radius: 8px;
+  display: none;
+}
+
+.publish-btn .btn-badge.active {
+  display: block;
+}
+
+/* 各平台 hover 色 */
+.publish-btn.feishu:hover {
+  background: #3370FF;
+  border-color: #3370FF;
+  color: white;
+}
+
+.publish-btn.wechat:hover {
+  background: #07C160;
+  border-color: #07C160;
+  color: white;
+}
+
+.publish-btn.video:hover {
+  background: #000;
+  border-color: #000;
+  color: white;
+}
+
+.publish-btn.douyin:hover {
+  background: #000;
+  border-color: #000;
+  color: white;
+}
+
+.publish-btn.xiaohongshu:hover {
+  background: #FF2442;
+  border-color: #FF2442;
+  color: white;
+}
+
+.publish-btn.bilibili:hover {
+  background: #FB7299;
+  border-color: #FB7299;
+  color: white;
+}
+
+.publish-btn.all-publish:hover {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: white;
+}
+
+/* 已发布状态 */
+.publish-btn.published {
+  opacity: 0.5;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+.publish-btn.published::after {
+  content: "✓ 已发";
+  font-size: 0.55rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+/* ===== 发布进度 ===== */
+.publish-progress {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--paper-dark);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  color: var(--ink-light);
+  display: none;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.publish-progress.active {
+  display: block;
+}
+
+.publish-progress .log-line {
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--border-color);
+}
+
+.publish-progress .log-line.success { color: #07C160; }
+.publish-progress .log-line.error { color: var(--accent-red); }
+.publish-progress .log-line.info { color: var(--ink-light); }
+
+/* ===== 各平台素材生成区 ===== */
+.platform-material {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.3);
+}
+
+.platform-material.active {
+  display: block;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.platform-material .mat-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.platform-material .mat-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.platform-material .mat-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--paper-bg);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--ink);
+  transition: all 0.2s;
+}
+
+.platform-material .mat-btn:hover {
+  background: var(--ink);
+  color: var(--paper-bg);
+}
+
+.platform-material .mat-preview {
+  margin-top: 8px;
+  max-width: 100%;
+  border: 1px solid var(--border-color);
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 600px) {
+  .publish-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .publish-btn {
+    padding: 8px 4px;
+    font-size: 0.65rem;
+  }
+  .publish-btn .btn-icon {
+    font-size: 1.2rem;
+  }
+}
+
+/* ===== 二维码生成区 ===== */
+.qr-container {
+  text-align: center;
+  padding: 15px;
+}
+
+.qr-container canvas, .qr-container img {
+  width: 150px;
+  height: 150px;
+}
+
+/* 打印时隐藏发布栏 */
+@media print {
+  .publish-bar { display: none; }
+}

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蜂巢日报 · 晚报 · 2026年06月02日</title>
+  <style>
+/* === 蜂巢日报 · 报纸样式内联 === */
+body {
+  font-family: "PingFang SC", "Noto Serif CJK SC", Georgia, serif;
+  background: #d4caba; color: #1a1a1a; line-height: 1.5;
+  padding: 12px; min-height: 100vh; font-size: 17px;
+}
+.newspaper-wrapper {
+  max-width: 1100px; margin: 0 auto; background: #f4efe6;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2520; color: #e8e0d0; }
+  .newspaper-wrapper { background: #2a2520; }
+}
+.newspaper-content { padding: 20px 24px; }
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1a2e; color: white;
+  font-family: "PingFang SC", sans-serif; font-size: 14px; flex-wrap: wrap; gap: 6px;
+}
+.top-nav a { color: #c9a96e; text-decoration: none; }
+.masthead { text-align: center; padding: 24px 0 10px; border-bottom: 2px solid #1a1a2e; margin-bottom: 14px; }
+.masthead-title {
+  font-size: 2.8em; font-weight: 900; letter-spacing: 0.2em; color: #1a1a2e;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+.masthead-subtitle {
+  font-size: 0.85em; color: #888; letter-spacing: 0.3em;
+  font-family: "PingFang SC", sans-serif; margin-top: 4px;
+}
+.masthead-extra {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 0.75em; color: #888; margin-bottom: 8px;
+  font-family: "PingFang SC", sans-serif;
+}
+.masthead-divider {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; margin: 6px 0 16px;
+  font-size: 0.75em; color: #888; font-family: "PingFang SC", sans-serif;
+}
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #888; }
+.section-header {
+  font-size: 1.0em; font-weight: 700; color: #1a1a2e;
+  border-bottom: 1px solid #c8b89a; padding-bottom: 4px;
+  margin: 18px 0 10px; font-family: "PingFang SC", sans-serif;
+}
+.section-header.red { color: #c0392b; }
+.news-columns { column-count: 2; column-gap: 1.2rem; column-rule: 1px solid #c8b89a; }
+@media (max-width: 768px) { .news-columns { column-count: 1; } }
+.article-card {
+  break-inside: avoid; margin-bottom: 10px; padding: 8px;
+  border-bottom: 1px solid rgba(200,184,154,0.3);
+}
+.article-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.article-title a { color: #1a1a1a; text-decoration: none; }
+.article-summary { font-size: 13px; color: #444; margin-top: 3px; line-height: 1.35; }
+.article-card.featured { background: rgba(200,184,154,0.15); padding: 10px; border-left: 3px solid #c0392b; }
+.headline-section { margin-bottom: 14px; }
+.headline-main h1 { font-size: 1.6em; line-height: 1.25; }
+.headline-main h1 a { color: #1a1a1a; text-decoration: none; }
+.headline-deck { font-size: 0.9em; color: #444; margin-top: 4px; }
+.headline-meta { font-size: 0.7em; color: #888; margin-top: 4px; }
+.sec-break { margin-top: 20px; padding-top: 12px; border-top: 2px solid #1a1a2e; }
+footer {
+  margin-top: 24px; padding-top: 12px; border-top: 2px solid #1a1a2e;
+  text-align: center; font-size: 0.7em; color: #888;
+  font-family: "PingFang SC", sans-serif;
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  .newspaper-wrapper { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap">
+  <div style="font-size:2em">&#x1f399;&#xfe0f;</div>
+  <div style="text-align:left">
+    <div style="color:#c9a96e;font-size:1.1em;font-weight:bold">晓晓 AI 全文播报</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.85em">全篇110条新闻逐条朗读 · 神经网络语音</div>
+  </div>
+  <audio controls id="full-audio" style="width:100%;max-width:400px;height:44px;border-radius:22px">
+    <source src="full.mp3?v=20260602-1780403446" type="audio/mpeg">
+  </audio>
+</div>
+<div style="color:rgba(255,255,255,0.35);font-size:0.75em;margin-top:6px">&#x23f1; 全篇播报 · 晓晓声线 · 建议耳机收听</div>
+</div>
+<script>
+document.addEventListener('click', function autoPlay() {
+  var audio = document.getElementById('full-audio');
+  if (audio) { audio.play().catch(function(){}); }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+</script>
+
+<div class="top-nav no-print">
+  <a href="../index.html">📰 蜂巢日报 · 归档</a>
+  <a href="/newspaper/" style="color:#c9a96e;text-decoration:none;font-weight:bold;">🔄 更新</a>
+  <span> · 晚报</span>
+  <a href="#" onclick="window.print()">🖨️ 打印/保存PDF</a>
+</div>
+
+<div class="newspaper-wrapper">
+  <div class="newspaper-content">
+
+    <header class="masthead">
+      <div class="masthead-extra">
+        <span> · 晚报</span>
+        <span class="weather-widget">🌤️ 厦门 27°C</span>
+        <span>第20260602期</span>
+      </div>
+      <div class="masthead-title">蜂巢日报</div>
+      <div class="masthead-subtitle">全球视野 · 每日新知</div>
+    </header>
+
+    <div class="masthead-divider">
+      <span>每日新闻</span>
+      <span class="dot"></span>
+      <span>晚报</span>
+      <span class="dot"></span>
+      <span></span>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline-main full-width">
+        <div>
+          <h1><a href="#">Anthropic秘密递交IPO申请，或成史上最大科技IPO</a></h1>
+          <p class="headline-deck">据Wired/The Verge报道，OpenAI最大竞争对手已向SEC秘密提交上市文件，估值或超SpaceX，引发市场对AI泡沫的热议</p>
+          <p class="headline-meta">晚报 · 头条 · </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-columns">
+        <div class="section-header red sec-break">2026年6月2日（周二）20:00 CST · 5篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">Anthropic秘密递交IPO申请，或成史上最大科技IPO</a></div>
+              <div class="article-summary">据Wired/The Verge报道，OpenAI最大竞争对手已向SEC秘密提交上市文件，估值或超SpaceX，引发市场对AI泡沫的热议</div>
+              <span class="article-source">The Verge</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">Alphabet宣布800亿美元股权融资，全面扩容AI基础设施</a></div>
+              <div class="article-summary">谷歌母公司计划通过新股发行募集800亿美元，用于扩建AI计算集群和基础设施，为史上最大单笔科技融资之一</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">NVIDIA发布RTX Spark「史上最高效PC芯片」</a></div>
+              <div class="article-summary">在Computex 2026上，NVIDIA推出面向AI PC的新一代芯片，同时微软发布Surface Laptop Ultra搭载RTX Spark对标MacBook Pro</div>
+              <span class="article-source">AP</span>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">OpenAI模型及Codex正式登陆AWS</a></div>
+              <div class="article-summary">标志着OpenAI首次通过主要云平台开放其前沿模型，与AWS的深度整合或改变AI云服务格局</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">佛罗里达州起诉OpenAI及Sam Altman，指控利润优先于安全</a></div>
+              <div class="article-summary">Politico报道，该诉讼聚焦AI风险管控，要求OpenAI承担因产品安全缺陷导致的损害赔偿责任</div>
+            </div>
+        <div class="section-header red sec-break">🌍 国际政治/地缘 · 15篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 以色列与黎巴嫩真主党达成停火协议？</a></div>
+              <div class="article-summary">💬 Trump称以色列和真主党将停止交战，但随后以色列仍对黎巴嫩发动致命袭击，至少6人死亡，停火真实性存疑</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 伊朗与美国谈判出现转机</a></div>
+              <div class="article-summary">💬 伊朗最高领袖高级顾问表示允许24艘船通过霍尔木兹海峡，暗示德黑兰愿与Trump政府达成新协议</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 加沙冲突持续，以色列袭击再致伤亡</a></div>
+              <div class="article-summary">💬 以色列在加沙发动袭击造成多名平民死亡，同时伊朗战争进入第95天，局势仍在恶化</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 俄罗斯对乌克兰发动大规模攻击</a></div>
+              <div class="article-summary">💬 俄军袭击乌克兰多地，至少12人死亡、数十人受伤，基辅方面称「冬季前结束战争是正确且现实的」</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 乌克兰高级助手：冬季前结束战争「正确且现实」</a></div>
+              <div class="article-summary">💬 泽连斯基团队成员释放信号，暗示和谈可能在年底前取得实质性突破</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 美国国防部禁止记者进入新闻办公室</a></div>
+              <div class="article-summary">💬 Trump政府以「重新规划」为由封堵五角大楼新闻室，引发媒体自由争议</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 前美联储主席鲍威尔警告政治干预风险</a></div>
+              <div class="article-summary">💬 卸任后的Jerome Powell公开对央行独立性受侵蚀表示担忧，直指政治压力正在影响货币政策</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 哥伦比亚总统选举结果引发震惊和怀疑</a></div>
+              <div class="article-summary">💬 南美国家政局出现重大变化，新总统人选引发市场和社会各界不同反应</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 肯尼亚法院责令政府公开埃博拉设施细节</a></div>
+              <div class="article-summary">💬 东非生物安全设施争议持续，法院裁定政府必须披露埃博拉实验设施的相关信息</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 莫桑比克称5名公民在南非遭「仇外攻击」身亡</a></div>
+              <div class="article-summary">💬 南部非洲紧张局势升温，莫桑比克当局谴责南非境内的仇外暴力事件</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Senagal总统组建新政府，盟友转对手抵制</a></div>
+              <div class="article-summary">💬 塞内加尔政治格局重组，前盟友拒绝参与政府，政局走向不明</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 曼德尔森文件曝光：工党内部充满怀疑和内斗</a></div>
+              <div class="article-summary">💬 英国政治档案披露工党高层存在严重分歧，为即将到来的大选蒙上阴影</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 特朗普伊朗战争第95天：推动黎巴嫩停火</a></div>
+              <div class="article-summary">💬 白宫在中东政策上出现矛盾信号，一方面推动黎巴嫩停火，一方面继续对伊朗施压</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Bill Gates在北京会见习近平，讨论全球卫生合作</a></div>
+              <div class="article-summary">💬 盖茨基金会持续与中国展开对话，聚焦全球公共卫生和疫苗研发议题</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 澳大利亚：不要将反犹主义与批评以色列混为一谈</a></div>
+              <div class="article-summary">💬 澳政府就中东政策发表声明，呼吁区分对以色列政策的合法批评与反犹主义</div>
+            </div>
+        <div class="section-header red sec-break">🇨🇳 中国/亚太 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 国务院印发《加快农业农村现代化「十五五」规划》</a></div>
+              <div class="article-summary">💬 中国发布新一轮五年农业规划，聚焦乡村振兴与农业科技现代化</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 宇树科技单款人形机器人累计下线约11,000台</a></div>
+              <div class="article-summary">💬 中国机器人企业加速量产，人形机器人生态逐步成型</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 「别把这里当游乐场」——泰国收紧旅游签证</a></div>
+              <div class="article-summary">💬 泰国政府加强签证管控，当地民众乐见限制游客过度涌入</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 马王堆大展即将在上海举行，多件国宝历史性亮相</a></div>
+              <div class="article-summary">💬 湖南博物院重量级文物将赴沪展出，考古文化盛事引发关注</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 SK海力士计划5年内将晶圆产能翻倍以满足AI需求</a></div>
+              <div class="article-summary">💬 韩国存储芯片巨头大举扩产，AI需求驱动HBM等高端芯片产能竞赛</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 印尼棕榈油农民不满新出口规定，农作物价格大跌</a></div>
+              <div class="article-summary">💬 东南亚大宗商品市场动荡，印尼出口政策调整引发农民抗议</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 马来西亚年轻人重塑家族企业生存法则</a></div>
+              <div class="article-summary">💬 新一代企业家推动传统家族企业数字化转型，应对全球经济挑战</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 李宁与NBA球星斯蒂芬·库里达成合作</a></div>
+              <div class="article-summary">💬 中国运动品牌出海再进一步，签约Curry布局全球篮球市场</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 日本与菲律宾「Trump-proof」联手制衡中国野心</a></div>
+              <div class="article-summary">💬 日菲深化防务合作，为应对Trump政府外交不确定性做准备</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 中国熊猫债券有望创下发行纪录</a></div>
+              <div class="article-summary">💬 境外机构发行人民币债券热情高涨，熊猫市场持续扩容</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 孟加拉国在中印水分享僵局中向中国倾斜</a></div>
+              <div class="article-summary">💬 南亚外交格局微调，达卡因与印度水资源纠纷转向北京</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Intel CEO赞扬「朋友」NVIDIA和台积电，竞争与合作并存</a></div>
+              <div class="article-summary">💬 Intel面临转型压力，CEO公开承认对手优势但强调自家代工业务也在进步</div>
+            </div>
+        <div class="section-header blue sec-break">🤖 AI  模型 · 15篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 Anthropic秘密递交IPO申请，或成历史最大科技IPO</a></div>
+              <div class="article-summary">💬 这家AI安全公司估值争议巨大，Michael Burry称其和SpaceX都「不值1万亿美元」</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 OpenAI前沿模型及Codex正式登陆AWS</a></div>
+              <div class="article-summary">💬 打破此前仅通过Azure提供的格局，OpenAI向AWS用户开放GPT模型和编程辅助工具</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Alphabet宣布800亿美元融资用于AI基础设施</a></div>
+              <div class="article-summary">💬 全球最大AI算力投资之一，谷歌母公司通过股权融资为AI竞赛续满弹药</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 佛罗里达州起诉OpenAI和Sam Altman</a></div>
+              <div class="article-summary">💬 全美首例针对AI公司的州级诉讼，指控OpenAI「将利润置于安全之上」</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Gemini的AI Agent表现接近谷歌的演示水平</a></div>
+              <div class="article-summary">💬 The Verge测试显示，Google Gemini的自主代理能力已大幅提升，在复杂任务中表现亮眼</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 微软发布新AI模型及Build 2026大会亮点</a></div>
+              <div class="article-summary">💬 微软年度开发者大会发布新一代AI模型和Windows AI功能升级</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Anthropic的IPO：股票市场能否消化？</a></div>
+              <div class="article-summary">💬 Economist分析文章：AI超级独角兽的上市将如何重塑资本市场，以及这对散户投资者意味着什么</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Stanford CS336：从零开始的语言建模课程</a></div>
+              <div class="article-summary">💬 Stanford发布完整的大语言模型课程，包含AI Agent使用指南，获HN社区491点赞</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 AI破解80年数学难题，研究者震惊</a></div>
+              <div class="article-summary">💬 新AI系统攻克经典数学问题，标志AI在数理逻辑推理方面取得突破性进展</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 前谷歌和苹果研究员创立AI反馈闭环初创公司</a></div>
+              <div class="article-summary">💬 Wired报道：新创企旨在构建AI系统中缺失的关键反馈环节</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 梵蒂冈的Anthropic内部人士</a></div>
+              <div class="article-summary">💬 Wired独家：梵蒂冈与AI公司的秘密联系引发伦理讨论</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 OpenAI被指「最搞笑」的Instagram漏洞</a></div>
+              <div class="article-summary">💬 HN社区1899票热帖：研究人员发现Meta自家AI工具被利用劫持Instagram账户</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 AI音乐正占领流媒体平台——但谁真的想要？</a></div>
+              <div class="article-summary">💬 The Verge深度调查：AI生成音乐泛滥Spotify，但听众接受度存疑</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 更安全的AI时代？Mythos被指「危险到不能发布」</a></div>
+              <div class="article-summary">💬 Nature报道：被称为Mythos的AI模型因其强大能力引发发布禁令讨论</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 加密推理blob的欺诈风险</a></div>
+              <div class="article-summary">💬 密码学专家发表对AI加密推理blob的安全边界分析</div>
+            </div>
+        <div class="section-header blue sec-break">💻 科技/互联网 · 12篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 NVIDIA发布RTX Spark「史上最高效PC芯片」</a></div>
+              <div class="article-summary">💬 在Computex 2026大会上发布，为AI PC时代定下全新性能标准</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 微软发布Surface Laptop Ultra，搭载NVIDIA RTX Spark</a></div>
+              <div class="article-summary">💬 微软打造终极MacBook Pro竞争者，搭载NVIDIA最新ARM CPU，售价不菲</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 微软Build 2026：Windows迎来「M1时刻」</a></div>
+              <div class="article-summary">💬 但分析称微软的新ARM PC将价格不菲，能否复制Apple M1的成功存疑</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 AMD新策略：旧技术太好用，你应该继续用</a></div>
+              <div class="article-summary">💬 AMD在Computex上提出新策略，鼓励客户继续使用成熟制程产品</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 华硕发布OLED版Xbox Ally X</a></div>
+              <div class="article-summary">💬 手持游戏设备竞争升级，OLED屏幕成为新卖点</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Computex 2026：年度最大PC展在台北开幕</a></div>
+              <div class="article-summary">💬 全球科技厂商齐聚台北，AI PC、芯片架构成为展会焦点</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Google Pixel Watch 5被《无主之地》创作者提前泄露</a></div>
+              <div class="article-summary">💬 新一代智能手表意外曝光，设计语言和功能被提前剧透</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 可用户自行更换电池正在大规模回归</a></div>
+              <div class="article-summary">💬 欧盟新规推动下，手机和笔记本可拆卸电池设计重新流行</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Meta自家AI被利用劫持Instagram账户</a></div>
+              <div class="article-summary">💬 HN热帖：研究人员展示如何通过Meta的AI接口轻松获取Instagram账户控制权</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Spotify推出AI混音工具</a></div>
+              <div class="article-summary">💬 面向超级粉丝的AI功能引发争议，评论称「并不令人信服」</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 美联航航班因蓝牙音箱名称被迫返航</a></div>
+              <div class="article-summary">💬 离谱事件：乘客设备的蓝牙名称触发安全警报，导致航班中途折返</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 美国多州选票被扣押，无人知晓接下来会发生什么</a></div>
+              <div class="article-summary">💬 Wired调查：选举基础设施安全漏洞引发广泛担忧</div>
+            </div>
+        <div class="section-header red sec-break">💰 财经/市场 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 Alphabet宣布800亿美元股权融资</a></div>
+              <div class="article-summary">💬 史上最大科技融资之一，资金将全部投入AI基础设施和算力扩展</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Bitcoin跌破70,000美元，Strategy抛售令市场紧张</a></div>
+              <div class="article-summary">💬 Michael Saylor的公司出售BTC引发连锁反应，BTC一度跌至69,000美元</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Michael Burry：SpaceX和Anthropic都不值1万亿美元</a></div>
+              <div class="article-summary">💬 《大空头》原型对AI和航天独角兽的天价估值泼冷水</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Bitcoin ETF遭遇史上最大单周流出34亿美元</a></div>
+              <div class="article-summary">💬 AI股票持续上涨的同时，加密ETF遭受大规模赎回</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Mt.Gox转移10,422枚BTC（约7.39亿美元）至新钱包</a></div>
+              <div class="article-summary">💬 已破产交易所转账临近截止日期，市场担忧新一轮抛压</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Japanese Advantage Partners推出18亿美元收购基金</a></div>
+              <div class="article-summary">💬 日本私募股权市场活跃，新基金瞄准亚太投资机会</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Groq如何持续融资？</a></div>
+              <div class="article-summary">💬 HN热议：AI芯片初创Groq的融资模式引发质疑</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Ripple美元稳定币扩展至土耳其市场</a></div>
+              <div class="article-summary">💬 Ripple通过三家本地平台扩大稳定币全球覆盖</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 MoneyGram在Stellar上推出稳定币</a></div>
+              <div class="article-summary">💬 传统汇款巨头加入数字美元支付竞争</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 AI股票交易在亚洲日益普及</a></div>
+              <div class="article-summary">💬 日经报道：亚太地区机构投资者加速采用AI进行交易决策</div>
+            </div>
+        <div class="section-header red sec-break">🏢 商业/创投 · 10篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 Anthropic秘密提交IPO文件，估值或创纪录</a></div>
+              <div class="article-summary">💬 继OpenAI之后最受关注的AI公司启动上市流程，估值争议升温</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Expanse (YC P26) 发布：解锁闲置GPU计算能力</a></div>
+              <div class="article-summary">💬 YC最新孵化项目，旨在盘活全球未被充分利用的GPU算力</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Adafruit收到Fenwick律所代表Flux.ai的律师函</a></div>
+              <div class="article-summary">💬 HN热帖126点赞：开源硬件社区与EDA初创公司的法律争端</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 新税法未能推动加密采用，行业呼吁税改</a></div>
+              <div class="article-summary">💬 美国「Clarity Act」被批评缺乏配套税务改革，加密行业呼吁更多政策支持</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 印度Mahindra进军电动车和皮卡领域</a></div>
+              <div class="article-summary">💬 印度车企CEO透露全球扩张计划，电动车和皮卡成为新增长点</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 印尼GoTo联合创始人指控Chromebook案「法律幻象」</a></div>
+              <div class="article-summary">💬 东南亚科技巨头卷入争议性腐败指控</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Reppo Foundation获2000万美元承诺，用预测市场解决训练数据瓶颈</a></div>
+              <div class="article-summary">💬 AI数据供应链创新：利用预测市场机制标注训练数据</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 中国体育品牌李宁签约NBA球星库里</a></div>
+              <div class="article-summary">💬 国产品牌国际化再下一城，Curry代言将增强李宁全球影响力</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 SpaceX IPO的赢家与输家</a></div>
+              <div class="article-summary">💬 分析：SpaceX上市对Elon Musk来说是大利好，但对普通投资者并不友好</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Chipotlai Max：AI点餐的幽默恶搞</a></div>
+              <div class="article-summary">💬 HN社区热帖：一位开发者用AI做了个Chipotle最大份点单器，获258点赞</div>
+            </div>
+        <div class="section-header red sec-break">🔐 安全/隐私/监管 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 佛罗里达州对OpenAI提起里程碑式诉讼</a></div>
+              <div class="article-summary">💬 州总检察长指控OpenAI和Altman在AI安全性方面误导公众，要求赔偿</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Meta AI被利用劫持Instagram账户</a></div>
+              <div class="article-summary">💬 研究员展示「最搞笑」漏洞：通过Meta内部AI工具绕过账户验证</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 网站现在可以通过硬盘追踪用户</a></div>
+              <div class="article-summary">💬 Wired报道：新型追踪技术利用硬盘序列号进行跨站指纹识别</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 五角大楼早就知道敌人可以追踪士兵手机</a></div>
+              <div class="article-summary">💬 美国国防部被曝多年隐瞒军事人员的手机位置泄露风险</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 网络犯罪团伙声称入侵了MyPillow创始人Mike Lindell</a></div>
+              <div class="article-summary">💬 声称获取了Lindell的敏感数据</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Trump政府内部AI监管分歧加剧</a></div>
+              <div class="article-summary">💬 Wired：白宫内部围绕AI监管力度展开激烈争论</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 加密推理blob的安全边界探讨</a></div>
+              <div class="article-summary">💬 密码学工程师发表对AI加密推理的漏洞分析</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 通过红外图像读取SRAM芯片建立信任边界</a></div>
+              <div class="article-summary">💬 bunniestudios发布硬件安全研究，探讨芯片物理攻击方法</div>
+            </div>
+        <div class="section-header red sec-break">⚡ 开源/开发者 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 Stanford CS336：从零构建语言模型课程发布</a></div>
+              <div class="article-summary">💬 课程含完整AI Agent使用指南，491点赞，成为HN当日最热学术资源</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 CSS原生视差效果实现指南</a></div>
+              <div class="article-summary">💬 前端开发者分享纯CSS视差滚动技术方案</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 应该用255还是256归一化RGB值？</a></div>
+              <div class="article-summary">💬 技术深度帖：280点赞，探讨图像处理中RGB归一化的数学细节</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 strace-ui和终端UI文艺复兴</a></div>
+              <div class="article-summary">💬 Jane Street分享TUI工具开发经验，终端用户界面正在复兴</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Muxcard：信用卡大小的DIY电脑</a></div>
+              <div class="article-summary">💬 开源硬件项目：用FPGA打造的微型计算机，可装进口袋</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 CQL：类别数据库查询语言</a></div>
+              <div class="article-summary">💬 数学/数据库交叉研究项目，用范畴论建模数据关系</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Debug Project上线</a></div>
+              <div class="article-summary">💬 新开源调试工具，235点赞</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 macOS需要恢复「网格视图」</a></div>
+              <div class="article-summary">💬 HN热帖286点赞：用户呼吁Apple恢复Finder的网格布局功能</div>
+            </div>
+        <div class="section-header red sec-break">🔬 科学/环境/健康 · 8篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 AI破解80年数学难题，研究者们惊呆了</a></div>
+              <div class="article-summary">💬 Nature报道：AI系统解决经典方程问题，数学与AI交叉领域再获突破</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 首个猪肝和肾脏成功移植到人体</a></div>
+              <div class="article-summary">💬 异种器官移植里程碑：转基因猪器官在人体成功存活，有望缓解器官短缺</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 蓝起源火箭爆炸危及NASA登月任务</a></div>
+              <div class="article-summary">💬 Blue Origin火箭在测试中爆炸，直接影响NASA载人重返月球计划</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 超越AlphaFold：开源模型预测10亿蛋白质结构</a></div>
+              <div class="article-summary">💬 新一代蛋白质折叠模型开源发布，AI在生物医药领域迈出巨大一步</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 基因时钟可预测人类死亡时间并评估「生物学年龄」</a></div>
+              <div class="article-summary">💬 表观遗传学新突破：通过DNA甲基化模式预测寿命和衰老程度</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 压力损害大脑连接记忆的能力，抑制洞察力</a></div>
+              <div class="article-summary">💬 新研究发现压力通过干扰海马体功能影响创造力与洞察力</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 日本机器人实验室正在改变科学家的工作方式</a></div>
+              <div class="article-summary">💬 日本全自动实验室投入运行，AI机器人24小时进行科学实验</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 费曼50年前解决的「餐厅困境」被新研究验证</a></div>
+              <div class="article-summary">💬 理论物理学家的数学猜想在50年后被实证研究确认</div>
+            </div>
+        <div class="section-header red sec-break">🎮 文化/社会/娱乐 · 7篇</div>
+            <div class="article-card featured">
+              <div class="article-title"><a href="#">📌 Serena Williams确认44岁复出参加女王杯</a></div>
+              <div class="article-summary">💬 网球传奇将在下周重返赛场，震惊体坛</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Kevin Keegan自曝患四期癌症</a></div>
+              <div class="article-summary">💬 前英格兰队主教练公开健康状况，获得各界慰问</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Summer Game Fest 2026开幕</a></div>
+              <div class="article-summary">💬 年度游戏界盛会带来各厂商新作发布会，Xbox和PlayStation面临重大考验</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 索尼推出新款街机摇杆和游戏显示器</a></div>
+              <div class="article-summary">💬 8月上市，瞄准格斗游戏社区</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 《蜘蛛侠：Brand New Day》提前为Prime会员放映</a></div>
+              <div class="article-summary">💬 索尼与亚马逊合作推出早期观影活动</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 TwitchCon Rotterdam 2026：社区优先</a></div>
+              <div class="article-summary">💬 欧洲TwitchCon公布新功能和创作者工具</div>
+            </div>
+            <div class="article-card">
+              <div class="article-title"><a href="#">📌 Arsenal与PSG的欧冠决赛在英获得1620万次非法流媒体观看</a></div>
+              <div class="article-summary">💬 盗播问题严峻，版权保护面临新挑战</div>
+            </div>
+    </div>
+
+    <footer class="newspaper-footer">
+      <div class="footer-links">
+        <a href="../index.html">📰 往期归档</a>
+        <a href="#" onclick="window.print()">🖨️ 下载PDF</a>
+        <a href="#">📧 订阅</a>
+      </div>
+      <p>蜂巢日报 · 每日自动出版 © 2026</p>
+      <p style="margin-top:4px;font-size:0.6rem;">数据来源：22家全球主流媒体 · 由 AI 编译整理</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
